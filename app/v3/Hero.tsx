@@ -7,7 +7,7 @@ export default function Hero() {
         <div className="hero-in">
           <p className="eyebrow">
             <span className="dot" />
-            CHALLENGE EVERYTHING <span style={{ opacity: 0.4 }}>/</span> 외부 마케팅 파트너
+            CHALLENGE EVERYTHING <span style={{ opacity: 0.4 }}>/</span> 브랜드 프로덕션 &amp; 마케팅
           </p>
           <h1 className="h1">
             브랜드의 제품력을
@@ -15,8 +15,9 @@ export default function Hero() {
             가장 빠르게, 가장 선명하게
           </h1>
           <p className="lead">
-            기획·제작·집행·성과 확인까지 한 팀이 담당합니다. AI 하이브리드 브랜드 필름과 인스타그램
-            퍼포먼스, 팝업·전시를 수행하는 외부 마케팅 파트너입니다.
+            전문 비주얼 콘텐츠팀 운용을 바탕으로 기획·제작·집행·성과 확인까지 한 팀이 담당합니다. AI
+            하이브리드 브랜드 필름과 인스타그램 퍼포먼스, 팝업·전시를 수행하는 브랜드 프로덕션 &amp;
+            마케팅입니다.
           </p>
           <div className="hero-cta">
             <a className="btn btn-primary" href="#contact">

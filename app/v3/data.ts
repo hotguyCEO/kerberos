@@ -10,7 +10,7 @@ export const SITE = {
   name: "주식회사 켈베로스",
   nameEn: "KERBEROS",
   ceo: "유승 (Eddy Yu)",
-  ceoTitle: "대표",
+  ceoTitle: "대표이사",
   tel: "031-340-3939",
   telHref: "tel:0313403939",
   email: "corp.kerberos@gmail.com",

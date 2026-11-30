@@ -15,7 +15,7 @@ export default function Footer() {
               {SITE.name}
             </div>
             <div>
-              <b>대표</b>
+              <b>대표이사</b>
               {SITE.ceo}
             </div>
             <div>

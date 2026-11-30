@@ -31,22 +31,38 @@ export default function Modal() {
         </div>
       </div>
 
-      <div className="modal vertical" id="shot-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="shot-title">
-        <div className="veil" data-close="shot" />
-        <div className="box">
+      <div
+        className="modal gallery"
+        id="gallery-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden="true"
+        aria-labelledby="gallery-title"
+      >
+        <div className="veil" data-close="gallery" />
+        <div className="gbox">
           <div className="bar">
-            <span className="bar-t">카드뉴스</span>
-            <button className="close" type="button" data-close="shot" aria-label="닫기">
+            <span className="bar-t" id="gallery-title">
+              올리젠 카드뉴스
+            </span>
+            <button className="close" type="button" data-close="gallery" aria-label="닫기">
               닫기 ×
             </button>
           </div>
-          <div className="frame">
-            <img id="shot-img" src="" alt="" />
+          <div className="gstage">
+            <button className="gnav prev" id="g-prev" type="button" aria-label="이전 컷">
+              ←
+            </button>
+            <img id="g-img" src="" alt="" />
+            <button className="gnav next" id="g-next" type="button" aria-label="다음 컷">
+              →
+            </button>
           </div>
-          <div className="mcap">
-            <strong id="shot-title" />
-            <em id="shot-meta" />
+          <div className="gmeta">
+            <strong id="g-title" />
+            <em id="g-count" />
           </div>
+          <div className="gthumbs" id="g-thumbs" />
         </div>
       </div>
 

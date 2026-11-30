@@ -117,24 +117,87 @@
     });
   });
 
-  /* ---------- image lightbox ---------- */
-  var shotModal = doc.getElementById("shot-modal");
-  var shotImg = doc.getElementById("shot-img");
-  var shotTitle = doc.getElementById("shot-title");
-  var shotMeta = doc.getElementById("shot-meta");
-  [].slice.call(doc.querySelectorAll("[data-image]")).forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var img = btn.querySelector("img");
-      var src = btn.getAttribute("data-image") || (img ? img.getAttribute("src") : "");
-      if (!src || !shotModal) return;
-      if (shotImg) {
-        shotImg.src = src;
-        shotImg.alt = btn.getAttribute("data-title") || "확대 이미지";
-      }
-      if (shotTitle) shotTitle.textContent = btn.getAttribute("data-title") || "";
-      if (shotMeta) shotMeta.textContent = btn.getAttribute("data-meta") || "";
-      openModal("shot-modal");
+  /* ---------- creative gallery ---------- */
+  var gModal = doc.getElementById("gallery-modal");
+  var gImg = doc.getElementById("g-img");
+  var gTitle = doc.getElementById("g-title");
+  var gCount = doc.getElementById("g-count");
+  var gThumbs = doc.getElementById("g-thumbs");
+  var gItems = [].slice.call(doc.querySelectorAll("[data-gallery]"));
+  var gIndex = 0;
+  var gBuilt = false;
+
+  function gRender() {
+    var it = gItems[gIndex];
+    if (!it) return;
+    var src = it.getAttribute("data-image") || "";
+    var title = it.getAttribute("data-title") || "";
+    if (gImg) {
+      gImg.src = src;
+      gImg.alt = title;
+    }
+    if (gTitle) gTitle.textContent = title;
+    if (gCount) gCount.textContent = gIndex + 1 + " / " + gItems.length;
+    if (gThumbs) {
+      [].slice.call(gThumbs.children).forEach(function (t, i) {
+        t.classList.toggle("is-on", i === gIndex);
+      });
+    }
+  }
+
+  function gBuildThumbs() {
+    if (!gThumbs || gBuilt) return;
+    gItems.forEach(function (it, i) {
+      var b = doc.createElement("button");
+      b.type = "button";
+      b.className = "gthumb";
+      b.setAttribute("aria-label", it.getAttribute("data-title") || "컷 " + (i + 1));
+      var im = doc.createElement("img");
+      im.src = it.getAttribute("data-image") || "";
+      im.alt = "";
+      b.appendChild(im);
+      b.addEventListener("click", function () {
+        gIndex = i;
+        gRender();
+      });
+      gThumbs.appendChild(b);
     });
+    gBuilt = true;
+  }
+
+  function gOpen(i) {
+    if (!gModal || !gItems.length) return;
+    gIndex = i || 0;
+    gBuildThumbs();
+    gRender();
+    openModal("gallery-modal");
+  }
+  function gStep(d) {
+    if (!gItems.length) return;
+    gIndex = (gIndex + d + gItems.length) % gItems.length;
+    gRender();
+  }
+
+  gItems.forEach(function (it, i) {
+    it.addEventListener("click", function (e) {
+      e.preventDefault();
+      gOpen(i);
+    });
+  });
+  [].slice.call(doc.querySelectorAll("[data-gallery-open]")).forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      gOpen(0);
+    });
+  });
+  var gPrev = doc.getElementById("g-prev");
+  var gNext = doc.getElementById("g-next");
+  if (gPrev) gPrev.addEventListener("click", function () { gStep(-1); });
+  if (gNext) gNext.addEventListener("click", function () { gStep(1); });
+  doc.addEventListener("keydown", function (e) {
+    if (!gModal || !gModal.classList.contains("is-open")) return;
+    if (e.key === "ArrowLeft") gStep(-1);
+    if (e.key === "ArrowRight") gStep(1);
   });
 
   /* ---------- policy ---------- */

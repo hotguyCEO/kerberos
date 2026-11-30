@@ -22,7 +22,7 @@ export const SITE = {
 export const NAV = [
   { id: "business", label: "사업영역", num: "01" },
   { id: "film", label: "브랜드 필름", num: "02" },
-  { id: "reference", label: "레퍼런스", num: "03" },
+  { id: "reference", label: "케이스 스터디", num: "03" },
   { id: "portfolio", label: "포트폴리오", num: "04" },
   { id: "pricing", label: "패키지", num: "05" },
   { id: "process", label: "프로세스", num: "06" },
@@ -64,60 +64,117 @@ export const PILLARS = [
   },
 ];
 
-export const FILMS = [
-  {
-    id: "1TxwJitmnDVNs8QkrNu3ooY3ixGqVGvoQ",
-    src: "img/film-macaron.jpg",
-    title: "마카롱 · 디저트 브랜드 필름",
-    meta: "16:9 · 46초",
-    duration: "46초",
-    orient: "wide" as const,
-    body: "질감과 단면을 클로즈업으로 구성하고, 도입 3초에서 시선을 확보합니다.",
-  },
+export type Film = {
+  id: string;
+  code: string;
+  src: string;
+  title: string;
+  client: string;
+  format: string;
+  duration: string;
+  orient: "wide" | "vertical";
+  body: string;
+};
+
+/* Featured film first, then the strip. Client names are anonymised where the
+   brand asked for it; the two equipment films are product films. */
+export const FILMS: Film[] = [
   {
     id: "1VCuB098eZ9xmK9f80IEDPdXMKxcZWvxT",
+    code: "KF–01",
     src: "img/film-fruit.jpg",
     title: "과채 · 음료 브랜드 필름",
-    meta: "16:9 · 10초",
+    client: "자체 스펙 필름",
+    format: "16:9",
     duration: "10초",
-    orient: "wide" as const,
+    orient: "wide",
     body: "원물이 갈리고 병에 담기는 장면만으로 무첨가를 설명합니다.",
   },
   {
+    id: "1TxwJitmnDVNs8QkrNu3ooY3ixGqVGvoQ",
+    code: "KF–02",
+    src: "img/film-macaron.jpg",
+    title: "마카롱 · 디저트 브랜드 필름",
+    client: "비공개",
+    format: "16:9",
+    duration: "46초",
+    orient: "wide",
+    body: "질감과 단면을 클로즈업으로 구성하고, 도입 3초에서 시선을 확보합니다.",
+  },
+  {
     id: "1th61uG5Xykd39NCk9kZnThLS1iQzGIGh",
+    code: "KF–03",
     src: "img/film-merrychef.jpg",
     title: "MERRYCHEF 커머셜 오븐",
-    meta: "9:16 · 15초",
+    client: "MERRYCHEF",
+    format: "9:16",
     duration: "15초",
-    orient: "vertical" as const,
+    orient: "vertical",
     body: "장비가 놓이는 공간과 사용 장면까지 합성했습니다.",
   },
   {
     id: "1RDwEMl-liGmNwuAsHU0xc3KZWA0Hem5X",
+    code: "KF–04",
     src: "img/film-egro.jpg",
     title: "EGRO NEXT 커피머신",
-    meta: "9:16 · 11초",
+    client: "EGRO",
+    format: "9:16",
     duration: "11초",
-    orient: "vertical" as const,
+    orient: "vertical",
     body: "제품 컷과 매장 환경을 한 프레임에 정리했습니다.",
   },
+];
+
+export const FILM_SPECS = [
+  { k: "납품 비율", v: "9:16 · 4:5 · 16:9" },
+  { k: "제작 기간", v: "착수 후 2주 이내" },
+  { k: "제작 방식", v: "AI 생성 + 제품 실사 합성" },
+  { k: "대응 산업", v: "F&B · 장비 · 뷰티 · 리빙 · 펫" },
 ];
 
 export const STATS = [
   { k: "조회", big: "29,695", delta: "+1,686.7%", sub: "10월 30일 대비" },
   { k: "팔로워", big: "333", delta: "+2,675%", sub: "10월 30일 대비" },
-  { k: "순 팔로워", big: "+321", delta: "팔로워 순증", sub: "10.31 – 11.29" },
+  { k: "순 팔로워", big: "+321", delta: "순증", sub: "10.31 – 11.29" },
 ];
 
+/* 성장 지수: 10월 30일 값을 100으로 둔 상대값 (인스타그램 인사이트 기준) */
+export const INDEX_BARS = [
+  { k: "조회", to: 1787, label: "+1,686.7%" },
+  { k: "팔로워", to: 2775, label: "+2,675%" },
+];
+
+export const CASE_INFO = [
+  { k: "기간", v: "2026.10.31 – 11.29" },
+  { k: "채널", v: "Instagram" },
+  { k: "범위", v: "콘텐츠 · 퍼포먼스" },
+];
+
+export const CASE_BODY = [
+  {
+    k: "과제",
+    body: "운영을 시작한 지 얼마 되지 않은 브랜드 계정이었습니다. 게시물 수보다 도달과 저장, 팔로우 전환이 먼저였습니다.",
+  },
+  {
+    k: "실행",
+    body: "계정 진단과 프로필 세팅, 제품 카드뉴스 8컷 제작, 도입부를 나눈 소재 테스트, 주 단위 성과 점검을 함께 진행했습니다.",
+  },
+  {
+    k: "결과",
+    body: "30일간 조회 29,695회, 팔로워 333명(순증 321명). 10월 30일 대비 조회 1,686.7%, 팔로워 2,675%입니다.",
+  },
+];
+
+/* 8컷 전체. 앞의 4컷만 케이스 스터디에 노출하고 나머지는 갤러리에서 본다. */
 export const CARDS = [
-  { src: "cardnews/allion-01.jpg", tag: "ALLION 01", set: "ALLION 스티머" },
-  { src: "cardnews/allion-02.jpg", tag: "ALLION 02", set: "ALLION 스티머" },
-  { src: "cardnews/allion-03.jpg", tag: "ALLION 03", set: "ALLION 스티머" },
-  { src: "cardnews/allion-04.jpg", tag: "ALLION 04", set: "ALLION 스티머" },
-  { src: "cardnews/a1-01.jpg", tag: "A1 01", set: "AllRound A1 그라인더" },
-  { src: "cardnews/a1-02.jpg", tag: "A1 02", set: "AllRound A1 그라인더" },
-  { src: "cardnews/a1-03.jpg", tag: "A1 03", set: "AllRound A1 그라인더" },
-  { src: "cardnews/a1-04.jpg", tag: "A1 04", set: "AllRound A1 그라인더" },
+  { src: "cardnews/allion-01.jpg", tag: "ALLION 01", set: "ALLION 스티머", shown: true },
+  { src: "cardnews/allion-02.jpg", tag: "ALLION 02", set: "ALLION 스티머", shown: false },
+  { src: "cardnews/allion-03.jpg", tag: "ALLION 03", set: "ALLION 스티머", shown: true },
+  { src: "cardnews/allion-04.jpg", tag: "ALLION 04", set: "ALLION 스티머", shown: false },
+  { src: "cardnews/a1-01.jpg", tag: "A1 01", set: "AllRound A1 그라인더", shown: true },
+  { src: "cardnews/a1-02.jpg", tag: "A1 02", set: "AllRound A1 그라인더", shown: false },
+  { src: "cardnews/a1-03.jpg", tag: "A1 03", set: "AllRound A1 그라인더", shown: true },
+  { src: "cardnews/a1-04.jpg", tag: "A1 04", set: "AllRound A1 그라인더", shown: false },
 ];
 
 export type PortfolioItem = {

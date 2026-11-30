@@ -1,61 +1,28 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-});
 
 export const metadata: Metadata = {
-  title: "Kerberos",
+  metadataBase: new URL("https://www.kbrs.co.kr"),
+  title: "주식회사 켈베로스 | AI 브랜드 필름 · 인스타그램 퍼포먼스 · 팝업·전시",
   description:
-    "켈베로스(캘베로스, 캘배로스) - MICE 기반 마케팅 기획사 | 오프라인 팝업, 전시, 박람회 기획 전문 | Kerberos Marketing Group",
-  icons: [
-    {
-      url: "/kerberos.ico",
-      sizes: "32x32",
-    },
-  ],
+    "기획부터 제작·집행까지 한 팀이 맡는 외부 마케팅 파트너. AI 하이브리드 브랜드 필름(2주 이내 원스톱), 인스타그램 퍼포먼스 마케팅, 팝업·전시 기획·운영. 주식회사 켈베로스.",
   keywords:
-    "켈베로스, 캘베로스, 캘배로스, kerberos, mice, 마케팅, 기획사, 팝업스토어, 전시기획, 박람회",
+    "켈베로스, 캘베로스, 캘배로스, kerberos, 브랜드 필름, AI 영상 제작, 인스타그램 퍼포먼스, 팝업스토어, 전시 기획, 마케팅 대행",
+  icons: [{ url: "/kerberos.ico", sizes: "32x32" }],
   openGraph: {
     type: "website",
-    title: "Kerberos - MICE 기반 마케팅 기획사",
+    title: "주식회사 켈베로스 — 브랜드의 제품력을 가장 빠르게, 가장 선명하게",
     description:
-      "켈베로스(캘베로스, 캘배로스) - 오프라인 팝업, 전시, 박람회 기획 전문",
+      "AI 하이브리드 브랜드 필름 · 인스타그램 퍼포먼스 · 팝업·전시. 기획부터 제작, 집행까지 한 팀이 맡습니다.",
     url: "https://www.kbrs.co.kr",
-    images: [
-      {
-        url: "/common/kerberos.png",
-        width: 800,
-        height: 400,
-        alt: "Kerberos Marketing",
-      },
-    ],
-    siteName: "Kerberos",
+    siteName: "KERBEROS",
+    images: [{ url: "/img/og-kerberos.jpg", width: 1200, height: 630, alt: "KERBEROS" }],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: "https://www.kbrs.co.kr",
-  },
+  robots: { index: true, follow: true },
+  alternates: { canonical: "https://www.kbrs.co.kr" },
   other: {
     "naver-site-verification": "8a7e0d9d6129d738361a077917594af970af56d6",
     "google-site-verification": "rqTW3JwDaXEkhKqfZf_UqOeIWfzlEGVGHU5ap1dQloM",
-    "kakao:title": "Kerberos - MICE 기반 마케팅 기획사",
-    "kakao:description":
-      "켈베로스(캘베로스, 캘배로스) - 오프라인 팝업, 전시, 박람회 기획 전문",
-    "kakao:image": "https://www.kbrs.co.kr/kerberos-og.jpg",
   },
 };
 
@@ -66,13 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body
-        className={`${inter.variable} ${montserrat.variable} bg-black text-white`}
-      >
-        <Header />
-        {children}
-        <Footer />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

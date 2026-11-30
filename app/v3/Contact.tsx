@@ -9,13 +9,13 @@ export default function Contact() {
         </p>
         <div className="sec-head">
           <h2 className="h2 rv d1">
-            제품 사진과 일정만
+            제품 사진과 희망 일정을
             <br />
-            보내 주시면 됩니다.
+            보내 주시면 검토합니다.
           </h2>
           <p className="lead rv d2">
-            스토리보드 초안을 먼저 보내드리고, 방향이 맞으면 착수합니다. 아래 폼은 켈베로스 공식 문의
-            폼으로 바로 접수됩니다.
+            스토리보드 초안을 먼저 보내드리고, 방향이 확정되면 착수합니다. 아래 양식은 켈베로스 공식 문의
+            채널로 바로 접수됩니다.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export default function Contact() {
           >
             <div className="f-body">
               <h3>프로젝트 문의</h3>
-              <p className="hint">필수 항목 6개 · 1분이면 작성됩니다.</p>
+              <p className="hint">필수 항목 6개 · 약 1분 소요</p>
               <div className="f-grid">
                 <div className="field">
                   <label htmlFor="f-name">

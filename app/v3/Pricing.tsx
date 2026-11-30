@@ -8,14 +8,10 @@ export default function Pricing() {
           <span className="n">05</span> Packages &amp; pricing
         </p>
         <div className="sec-head">
-          <h2 className="h2 rv d1">
-            공식 단가를
-            <br />
-            먼저 공개합니다.
-          </h2>
+          <h2 className="h2 rv d1">서비스 패키지 &amp; 공식 단가</h2>
           <p className="lead rv d2">
-            영상 제작과 퍼포먼스 마케팅은 별도 계약입니다. 두 금액을 합산한 패키지가 아니며, 영상
-            제작비는 퍼포먼스 계약 금액에 포함되지 않습니다. 모든 금액은 VAT 별도입니다.
+            영상 제작과 퍼포먼스 마케팅은 별도 계약으로 운영됩니다. 영상 제작비는 퍼포먼스 계약 금액에
+            포함되지 않으며, 모든 금액은 VAT 별도입니다.
           </p>
         </div>
 
@@ -24,7 +20,7 @@ export default function Pricing() {
             <div className="top">
               <span className="kicker">영역 1 — AI 브랜드 필름</span>
             </div>
-            <h3>기획부터 제작까지 원스톱</h3>
+            <h3>기획부터 납품까지 일괄 진행</h3>
             <p className="sub">
               기획 · 스토리보드 · 제품 실사 컷 정밀 합성 · 성우/사운드 · 3개 비율 납품 포함
             </p>
@@ -52,7 +48,7 @@ export default function Pricing() {
 
             <ul>
               <li>착수 후 2주 이내 — 기획·스토리보드부터 최종 납품까지</li>
-              <li>다편수로 납품하시는 경우 수량에 따라 단가 협의 가능</li>
+              <li>다편수 납품 시 수량에 따라 단가 협의 가능</li>
               <li>제품 실사 컷 기준 정밀 합성으로 색과 형태를 관리</li>
             </ul>
             <div className="foot">VAT 별도</div>
@@ -94,7 +90,7 @@ export default function Pricing() {
           <span className="mk">※</span>
           <span>
             <b>영상과 퍼포먼스는 별개 영역입니다.</b> 1,800만 원은 영상 포함가가 아닙니다. 회신 시에도
-            “영상 제작 얼마, 퍼포먼스 얼마”로 나눠 안내드립니다. 문의는{" "}
+            영상 제작비와 퍼포먼스 대행료를 구분해 안내드립니다. 문의는{" "}
             <a href={`mailto:${SITE.email}`} style={{ color: "#fff", borderBottom: "1px solid rgba(255,255,255,.35)" }}>
               {SITE.email}
             </a>{"로"} 받습니다.

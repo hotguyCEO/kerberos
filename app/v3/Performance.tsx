@@ -8,14 +8,10 @@ export default function Performance() {
           <span className="n">03</span> Performance &amp; contents
         </p>
         <div className="sec-head">
-          <h2 className="h2 rv d1">
-            운영한 계정의 30일,
-            <br />
-            숫자로 남았습니다.
-          </h2>
+          <h2 className="h2 rv d1">퍼포먼스 마케팅 운영 성과</h2>
           <p className="lead rv d2">
-            켈베로스가 운영하는 올리젠(ALREGEN) 인스타그램의 최근 30일(10월 31일~11월 29일) 기록입니다.
-            계정 진단과 초기 세팅, 캐러셀 제작, 광고 집행을 같은 팀이 맡았을 때의 결과입니다.
+            올리젠(ALREGEN) 인스타그램의 최근 30일(10.31~11.29) 운영 기록입니다. 계정 진단부터 콘텐츠
+            제작, 광고 집행까지 전담한 결과입니다.
           </p>
         </div>
 
@@ -50,8 +46,8 @@ export default function Performance() {
 
         <div className="cards-block">
           <div className="cards-head rv">
-            <h3>올리젠 카드뉴스 · 캐러셀 실물</h3>
-            <p>ALLION 스티머 / AllRound A1 그라인더 — 각 4장, 실제 게시물</p>
+            <h3>올리젠 카드뉴스 · 캐러셀</h3>
+            <p>ALLION 스티머 · AllRound A1 그라인더 — 각 4장, 실제 게시물</p>
           </div>
           <div className="cards">
             {CARDS.map((c, i) => (

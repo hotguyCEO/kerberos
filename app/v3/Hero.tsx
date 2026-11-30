@@ -15,16 +15,15 @@ export default function Hero() {
             가장 빠르게, 가장 선명하게
           </h1>
           <p className="lead">
-            기획부터 제작, 집행과 성과 확인까지 한 팀이 맡습니다. AI 하이브리드 브랜드 필름과
-            인스타그램 퍼포먼스, 팝업과 전시까지 — 켈베로스는 브랜드의 실행을 대신 설계하는 외부
-            마케팅 파트너입니다.
+            기획·제작·집행·성과 확인까지 한 팀이 담당합니다. AI 하이브리드 브랜드 필름과 인스타그램
+            퍼포먼스, 팝업·전시를 수행하는 외부 마케팅 파트너입니다.
           </p>
           <div className="hero-cta">
             <a className="btn btn-primary" href="#contact">
               프로젝트 문의 <span className="ar">→</span>
             </a>
             <a className="btn btn-ghost" href="#film">
-              데모 영상 보기 <span className="ar">→</span>
+              브랜드 필름 보기 <span className="ar">→</span>
             </a>
           </div>
         </div>

@@ -317,7 +317,7 @@ body.nav-open{overflow:hidden;}
 .partners-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;}
 .partners-head h3{font-size:17px;font-weight:600;letter-spacing:-.02em;}
 .partners-head p{font-size:13px;color:var(--t-light-3);}
-.pgrid2{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line-l);border:1px solid var(--line-l);margin-top:24px;}
+.pgrid2{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line-l);border:1px solid var(--line-l);margin-top:24px;}
 .pgrid2 .tile{background:#fff;height:96px;display:flex;align-items:center;justify-content:center;padding:18px;}
 .pgrid2 .tile img{max-height:44px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(1);opacity:.82;transition:filter .3s var(--ease),opacity .3s var(--ease);}
 .pgrid2 .tile:hover img{filter:none;opacity:1;}
@@ -468,6 +468,9 @@ body.modal-open{overflow:hidden;}
   .contact-grid{grid-template-columns:1fr;gap:44px;}
   .price-grid{grid-template-columns:1fr;}
   .pgrid2{grid-template-columns:repeat(4,1fr);}
+  /* 14개사 = 4×3 + 2 → 마지막 두 칸을 2칸씩 확장해 빈 칸이 생기지 않게 */
+  .pgrid2 .tile:nth-last-child(1),
+  .pgrid2 .tile:nth-last-child(2){grid-column:span 2;}
 }
 @media (max-width:900px){
   .hd-nav,.hd-tel{display:none;}
@@ -519,9 +522,11 @@ body.modal-open{overflow:hidden;}
   .pf-grid{margin-top:40px;grid-template-columns:1fr;gap:30px;}
   .pf-note{padding:24px;}
   .partners{margin-top:64px;}
-  .pgrid2{grid-template-columns:repeat(3,1fr);}
-  .pgrid2 .tile{height:78px;padding:12px;}
-  .pgrid2 .tile img{max-height:32px;}
+  .pgrid2{grid-template-columns:repeat(2,1fr);}
+  .pgrid2 .tile{height:74px;padding:12px;}
+  .pgrid2 .tile img{max-height:30px;}
+  .pgrid2 .tile:nth-last-child(1),
+  .pgrid2 .tile:nth-last-child(2){grid-column:auto;}
   .price-grid{margin-top:36px;}
   .pcard{padding:26px 22px 28px;}
   .prow{grid-template-columns:1fr;gap:8px;align-items:start;}

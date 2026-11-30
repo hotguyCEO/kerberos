@@ -9,13 +9,13 @@ export default function Portfolio() {
         </p>
         <div className="sec-head">
           <h2 className="h2 rv d1">
-            오프라인에서 쌓아 온 실행,
+            팝업과 전시로 축적한
             <br />
-            그대로 이어갑니다.
+            기획·운영 레퍼런스
           </h2>
           <p className="lead rv d2">
             2023년부터 2025년까지 진행한 팝업·전시·프로모션 중 공개 가능한 일곱 건입니다. 현장에서 검증된
-            운영 역량이 영상과 퍼포먼스에도 같은 기준으로 적용됩니다.
+            운영 역량은 영상 제작과 퍼포먼스 마케팅에도 동일한 기준으로 적용됩니다.
           </p>
         </div>
 
@@ -53,7 +53,7 @@ export default function Portfolio() {
         <div className="partners">
           <div className="partners-head">
             <h3>주요 파트너사</h3>
-            <p>12개사</p>
+            <p>14개사</p>
           </div>
           <div className="pgrid2">
             {PARTNERS.map((p) => (

@@ -31,41 +31,6 @@ export default function Modal() {
         </div>
       </div>
 
-      <div
-        className="modal gallery"
-        id="gallery-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-hidden="true"
-        aria-labelledby="gallery-title"
-      >
-        <div className="veil" data-close="gallery" />
-        <div className="gbox">
-          <div className="bar">
-            <span className="bar-t" id="gallery-title">
-              올리젠 카드뉴스
-            </span>
-            <button className="close" type="button" data-close="gallery" aria-label="닫기">
-              닫기 ×
-            </button>
-          </div>
-          <div className="gstage">
-            <button className="gnav prev" id="g-prev" type="button" aria-label="이전 컷">
-              ←
-            </button>
-            <img id="g-img" src="" alt="" />
-            <button className="gnav next" id="g-next" type="button" aria-label="다음 컷">
-              →
-            </button>
-          </div>
-          <div className="gmeta">
-            <strong id="g-title" />
-            <em id="g-count" />
-          </div>
-          <div className="gthumbs" id="g-thumbs" />
-        </div>
-      </div>
-
       <div className="modal" id="policy-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="policy-title">
         <div className="veil" data-close="policy" />
         <div className="box narrow">

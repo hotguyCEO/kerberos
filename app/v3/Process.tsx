@@ -5,7 +5,7 @@ export default function Process() {
     <section className="sec" id="process">
       <div className="wrap">
         <p className="label rv">
-          <span className="n">06</span> Process
+          <span className="n">05</span> Process
         </p>
         <div className="sec-head">
           <h2 className="h2 rv d1">네 단계로 진행합니다.</h2>

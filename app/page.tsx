@@ -3,7 +3,6 @@ import Header from "./v3/Header";
 import Hero from "./v3/Hero";
 import Pillars from "./v3/Pillars";
 import Showcase from "./v3/Showcase";
-import Performance from "./v3/Performance";
 import Portfolio from "./v3/Portfolio";
 import Pricing from "./v3/Pricing";
 import Process from "./v3/Process";
@@ -22,7 +21,6 @@ export default function Home() {
         <Hero />
         <Pillars />
         <Showcase />
-        <Performance />
         <Portfolio />
         <Pricing />
         <Process />

@@ -5,7 +5,7 @@ export default function Contact() {
     <section className="contact sec" id="contact">
       <div className="wrap">
         <p className="label rv">
-          <span className="n">07</span> Contact
+          <span className="n">06</span> Contact
         </p>
         <div className="sec-head">
           <h2 className="h2 rv d1">

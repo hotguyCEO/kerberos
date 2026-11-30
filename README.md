@@ -8,17 +8,17 @@ Next.js 15 (App Router) + Tailwind CSS 기반 회사 홈페이지입니다.
 ```
 app/
   layout.tsx        메타데이터, 루트 레이아웃 (Pretendard는 v3.css의 @font-face로 로드)
-  page.tsx          섹션 조립 (Header → Hero → Pillars → Showcase → Performance
+  page.tsx          섹션 조립 (Header → Hero → Pillars → Showcase
                     → Portfolio → Pricing → Process → Contact → Footer → Modal)
   v3.css            디자인 토큰 · 전체 스타일
   v3/
-    data.ts         내비게이션, 사업영역, 데모 영상, 성과 수치, 포트폴리오,
+    data.ts         내비게이션, 사업영역, 데모 영상, 포트폴리오,
                     파트너, 프로세스, 문의 폼 설정
-    Header.tsx Hero.tsx Pillars.tsx Showcase.tsx Performance.tsx
+    Header.tsx Hero.tsx Pillars.tsx Showcase.tsx
     Portfolio.tsx Pricing.tsx Process.tsx Contact.tsx Footer.tsx Modal.tsx
 public/
-  v3.js             스크롤 등장, 모바일 메뉴, 영상 모달, 라이트박스, 문의 폼 전송
-  img/ cardnews/ partners/ fonts/    v3 에셋 (로고 · 스틸컷 · 카드뉴스 · Pretendard 서브셋)
+  v3.js             스크롤 등장, 모바일 메뉴, 영상 모달, 문의 폼 전송
+  img/ partners/ fonts/    v3 에셋 (로고 · 스틸컷 · 파트너 로고 · Pretendard 서브셋)
 ```
 
 ## 콘텐츠 수정 지점

@@ -5,7 +5,7 @@ export default function Pricing() {
     <section className="pricing sec" id="pricing">
       <div className="wrap">
         <p className="label rv">
-          <span className="n">05</span> Packages &amp; scope
+          <span className="n">04</span> Packages &amp; scope
         </p>
         <div className="sec-head">
           <h2 className="h2 rv d1">서비스 패키지 &amp; 진행 범위</h2>
@@ -72,7 +72,7 @@ export default function Pricing() {
 
             <ul>
               <li>SNS 계정 진단 및 초기 세팅 — 프로필 · 하이라이트 · 운영 구조</li>
-              <li>인스타그램 캐러셀(카드뉴스) 제작</li>
+              <li>인스타그램 캐러셀 콘텐츠 기획·제작</li>
               <li>광고 집행 · 소재 A/B 테스트 · CTR/ROAS 전환 최적화</li>
               <li>월간 성과 리포트</li>
             </ul>

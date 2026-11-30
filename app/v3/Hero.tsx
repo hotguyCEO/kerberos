@@ -16,8 +16,7 @@ export default function Hero() {
           </h1>
           <p className="lead">
             전문 비주얼 콘텐츠팀 운용을 바탕으로 기획·제작·집행·성과 확인까지 한 팀이 담당합니다. AI
-            하이브리드 브랜드 필름과 인스타그램 퍼포먼스, 팝업·전시를 수행하는 브랜드 프로덕션 &amp;
-            마케팅입니다.
+            브랜드 필름, 인스타그램 퍼포먼스, 팝업·전시까지 아우르는 브랜드 프로덕션 &amp; 마케팅입니다.
           </p>
           <div className="hero-cta">
             <a className="btn btn-primary" href="#contact">

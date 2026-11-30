@@ -131,74 +131,32 @@ export const FILM_SPECS = [
   { k: "대응 산업", v: "F&B · 장비 · 뷰티 · 리빙 · 펫" },
 ];
 
-export type PortfolioItem = {
-  title: string;
-  partner: string;
-  date: string;
-  sub: string;
-  body: string;
-  src: string;
-  fit?: "cover" | "contain";
+/* 03 포트폴리오는 대표 1건(이미지) + 나머지 6건(이력 리스트)로만 보여 줍니다.
+   사진 카드 7장 그리드를 없애 섹션 높이와 시각적 비중을 줄인 구성입니다. */
+export const PF_FEATURED = {
+  title: "열혈사제2",
+  client: "길스토리 IP",
+  year: "2024.12",
+  role: "골목팝업 기획 및 운영",
+  src: "img/pf-priest-1000.jpg",
+  body:
+    "드라마 IP와 지역 상권을 연결한 골목형 팝업을 기획하고, 현장 운영과 사후 집계까지 담당했습니다.",
 };
 
-export const PORTFOLIO: PortfolioItem[] = [
-  {
-    title: "나따오비까",
-    partner: "나따오비까",
-    date: "2025.02",
-    sub: "스타필드 팝업스토어 기획 및 운영",
-    body: "공간 구성과 운영 인력, 현장 프로모션을 한 팀이 진행했습니다.",
-    src: "img/pf-nattaovie-starfield.jpg",
-  },
-  {
-    title: "코코하 롯데 본점",
-    partner: "코코하",
-    date: "2025.02",
-    sub: "팝업스토어 기획 및 운영",
-    body: "백화점 식품관 안에서 브랜드 단위 매장을 기획하고 운영했습니다.",
-    src: "img/pf-kokohaa-popup-store.jpg",
-  },
-  {
-    title: "열혈사제2",
-    partner: "길스토리 IP",
-    date: "2024.12",
-    sub: "골목팝업 기획 및 운영",
-    body: "드라마 IP와 지역 상권을 연결한 골목형 팝업을 운영했습니다.",
-    src: "img/pf-brand-connection.png",
-  },
-  {
-    title: "삼열이네",
-    partner: "㈜이안스푸드글로벌",
-    date: "2024.10",
-    sub: "전시 기획 및 운영",
-    body: "제품 라인업을 한눈에 보여주는 전시 부스를 기획·운영했습니다.",
-    src: "img/pf-sam-yeols.jpg",
-  },
-  {
-    title: "농심 빵부장",
-    partner: "농심",
-    date: "2024.09",
-    sub: "프로모션 진행",
-    body: "캐릭터 마스코트를 활용한 현장 프로모션을 진행했습니다.",
-    src: "img/pf-nongshim-mascot-event.jpg",
-  },
-  {
-    title: "서울 스트로베리 페스타",
-    partner: "서울스트로베리페스타",
-    date: "2024.01",
-    sub: "SETEC 전시 주최 기획 및 운영",
-    body: "전시 주최사로서 기획, 참가사 모집, 현장 운영을 총괄했습니다.",
-    src: "img/pf-seoul-strawberry-festa.png",
-    fit: "contain",
-  },
-  {
-    title: "마법의딸기",
-    partner: "마법의딸기",
-    date: "2023.10",
-    sub: "전시 기획 및 운영",
-    body: "체험형 전시 공간을 기획하고 운영했습니다.",
-    src: "img/pf-magic-strawberry-exhibition.jpg",
-  },
+export type PortfolioRow = {
+  year: string;
+  client: string;
+  project: string;
+  role: string;
+};
+
+export const PF_HISTORY: PortfolioRow[] = [
+  { year: "2025.02", client: "나따오비까", project: "스타필드 팝업스토어", role: "기획·운영" },
+  { year: "2025.02", client: "코코하", project: "롯데 본점 팝업스토어", role: "기획·운영" },
+  { year: "2024.10", client: "㈜이안스푸드글로벌", project: "삼열이네 전시", role: "기획·운영" },
+  { year: "2024.09", client: "농심", project: "빵부장 캐릭터 프로모션", role: "현장 진행" },
+  { year: "2024.01", client: "서울스트로베리페스타", project: "SETEC 전시 주최", role: "기획·운영 총괄" },
+  { year: "2023.10", client: "마법의딸기", project: "체험형 전시", role: "기획·운영" },
 ];
 
 export const PARTNERS = [

@@ -16,7 +16,6 @@ export default function Header() {
             ))}
           </nav>
           <div className="hd-right">
-            <span className="hd-tel">{SITE.tel}</span>
             <a className="btn btn-dark" href="#contact">
               프로젝트 문의
             </a>

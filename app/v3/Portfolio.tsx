@@ -1,8 +1,8 @@
-import { PORTFOLIO, PARTNERS, asset } from "./data";
+import { PF_FEATURED, PF_HISTORY, PARTNERS, asset } from "./data";
 
 export default function Portfolio() {
   return (
-    <section className="sec" id="portfolio">
+    <section className="sec pf-sec" id="portfolio">
       <div className="wrap">
         <p className="label rv">
           <span className="n">03</span> Portfolio &amp; partners
@@ -14,39 +14,58 @@ export default function Portfolio() {
             기획·운영 레퍼런스
           </h2>
           <p className="lead rv d2">
-            2023년부터 2025년까지 진행한 팝업·전시·프로모션 중 공개 가능한 일곱 건입니다. 현장에서 검증된
-            운영 역량은 영상 제작과 퍼포먼스 마케팅에도 동일한 기준으로 적용됩니다.
+            2023년부터 2025년까지 진행한 팝업·전시·프로모션 일곱 건 가운데 대표 프로젝트 한 건과 주요 이력을
+            정리했습니다. 현장에서 검증된 운영 역량은 영상 제작과 퍼포먼스 마케팅에도 동일한 기준으로
+            적용됩니다.
           </p>
         </div>
 
-        <div className="pf-grid">
-          {PORTFOLIO.map((p, i) => (
-            <article className={`pf-card rv d${(i % 3) + 1}`} key={p.title}>
-              <div className={"pf-media" + (p.fit === "contain" ? " contain" : "")}>
-                <img src={asset(p.src)} alt={`${p.title} 현장 사진`} loading="lazy" />
-              </div>
-              <div className="pf-meta">
-                <span>{p.partner}</span>
-                <span>{p.date}</span>
-              </div>
-              <h3 className="pf-title">{p.title}</h3>
-              <p className="pf-sub">{p.sub}</p>
-            </article>
-          ))}
-
-          <div className="pf-note rv d2">
-            <div>
-              <div className="n">
-                7<span>projects</span>
-              </div>
-              <p>
-                공개 가능한 현장 프로젝트 기준입니다. 비공개 프로젝트와 진행 중인 건은 문의 시 별도로
-                안내드립니다.
-              </p>
+        <div className="pf-wrap">
+          <article className="pf-feat rv d1">
+            <div className="pf-feat-media">
+              <img
+                src={asset(PF_FEATURED.src)}
+                alt={`${PF_FEATURED.title} ${PF_FEATURED.role} 현장`}
+                width={1000}
+                height={624}
+                loading="lazy"
+              />
             </div>
-            <a className="btn btn-line" href="#contact" style={{ marginTop: 24, alignSelf: "flex-start" }}>
-              프로젝트 문의 <span className="ar">→</span>
-            </a>
+            <div className="pf-feat-body">
+              <span className="pf-feat-code">Featured project</span>
+              <h3 className="pf-feat-title">{PF_FEATURED.title}</h3>
+              <p className="pf-feat-line">
+                {PF_FEATURED.client} · {PF_FEATURED.role} · {PF_FEATURED.year}
+              </p>
+              <p className="pf-feat-desc">{PF_FEATURED.body}</p>
+            </div>
+          </article>
+
+          <div className="pf-hist rv d2">
+            <div className="pf-hist-head">
+              <h3>주요 프로젝트 이력</h3>
+              <p>6건</p>
+            </div>
+            <ul className="pf-hist-list">
+              {PF_HISTORY.map((h) => (
+                <li key={h.project}>
+                  <span className="yr">{h.year}</span>
+                  <span className="prj">
+                    {h.project}
+                    <span className="cl">{h.client}</span>
+                  </span>
+                  <span className="role">{h.role}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="pf-hist-foot">
+              <p>
+                공개 가능한 프로젝트 기준입니다. 비공개·진행 중인 건은 문의 시 별도로 안내드립니다.
+              </p>
+              <a className="pf-link" href="#contact">
+                프로젝트 문의 <span>→</span>
+              </a>
+            </div>
           </div>
         </div>
 

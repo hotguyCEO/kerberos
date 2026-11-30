@@ -127,10 +127,15 @@
   var gIndex = 0;
   var gBuilt = false;
 
+  function imgSrc(el) {
+    var im = el.querySelector("img");
+    return im ? im.getAttribute("src") || "" : "";
+  }
+
   function gRender() {
     var it = gItems[gIndex];
     if (!it) return;
-    var src = it.getAttribute("data-image") || "";
+    var src = it.getAttribute("data-image") || imgSrc(it);
     var title = it.getAttribute("data-title") || "";
     if (gImg) {
       gImg.src = src;
@@ -153,7 +158,7 @@
       b.className = "gthumb";
       b.setAttribute("aria-label", it.getAttribute("data-title") || "컷 " + (i + 1));
       var im = doc.createElement("img");
-      im.src = it.getAttribute("data-image") || "";
+      im.src = it.getAttribute("data-image") || imgSrc(it);
       im.alt = "";
       b.appendChild(im);
       b.addEventListener("click", function () {

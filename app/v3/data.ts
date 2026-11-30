@@ -24,7 +24,7 @@ export const NAV = [
   { id: "film", label: "브랜드 필름", num: "02" },
   { id: "reference", label: "레퍼런스", num: "03" },
   { id: "portfolio", label: "포트폴리오", num: "04" },
-  { id: "pricing", label: "단가", num: "05" },
+  { id: "pricing", label: "패키지", num: "05" },
   { id: "process", label: "프로세스", num: "06" },
   { id: "contact", label: "문의", num: "07" },
 ];

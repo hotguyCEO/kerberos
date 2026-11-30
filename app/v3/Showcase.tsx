@@ -86,7 +86,7 @@ export default function Showcase() {
               </div>
             </dl>
             <a className="lnk" href="#pricing">
-              영상 제작 단가 보기 <span className="ar">→</span>
+              서비스 패키지 보기 <span className="ar">→</span>
             </a>
           </div>
         </div>

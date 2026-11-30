@@ -38,8 +38,8 @@ export default function Hero() {
             <dd>9:16 · 4:5 · 16:9 동시 납품</dd>
           </div>
           <div>
-            <dt>공식 단가</dt>
-            <dd>15~20초 350만 원 / 40초 800만 원 (VAT 별도)</dd>
+            <dt>견적 안내</dt>
+            <dd>프로젝트별 맞춤 견적 · 상세 제안서 제공</dd>
           </div>
         </dl>
       </div>

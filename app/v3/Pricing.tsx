@@ -5,13 +5,13 @@ export default function Pricing() {
     <section className="pricing sec" id="pricing">
       <div className="wrap">
         <p className="label rv">
-          <span className="n">05</span> Packages &amp; pricing
+          <span className="n">05</span> Packages &amp; scope
         </p>
         <div className="sec-head">
-          <h2 className="h2 rv d1">서비스 패키지 &amp; 공식 단가</h2>
+          <h2 className="h2 rv d1">서비스 패키지 &amp; 진행 범위</h2>
           <p className="lead rv d2">
-            영상 제작과 퍼포먼스 마케팅은 별도 계약으로 운영됩니다. 영상 제작비는 퍼포먼스 계약 금액에
-            포함되지 않으며, 모든 금액은 VAT 별도입니다.
+            영상 제작과 퍼포먼스 마케팅은 별도 계약으로 운영됩니다. 프로젝트 규모와 목표에 맞춰 상세
+            제안서와 맞춤 견적을 안내해 드립니다.
           </p>
         </div>
 
@@ -31,27 +31,25 @@ export default function Pricing() {
                   <b>Standard Brand Film · 40초</b>
                   하이엔드 브랜드 필름 / 16:9 · 9:16 · 4:5 납품
                 </div>
-                <div className="amt">
-                  8,000,000<span>원</span>
-                </div>
+                <div className="amt txt">맞춤 견적</div>
               </div>
               <div className="prow">
                 <div className="nm">
                   <b>Short-form Film · 15~20초</b>
                   릴스·스토리 광고 / 시즌 프로모션 / 9:16 · 4:5 중심
                 </div>
-                <div className="amt">
-                  3,500,000<span>원</span>
-                </div>
+                <div className="amt txt">다편수 협의 가능</div>
               </div>
             </div>
 
             <ul>
               <li>착수 후 2주 이내 — 기획·스토리보드부터 최종 납품까지</li>
-              <li>다편수 납품 시 수량에 따라 단가 협의 가능</li>
+              <li>다편수 진행 시 수량에 따라 견적을 조정합니다</li>
               <li>제품 실사 컷 기준 정밀 합성으로 색과 형태를 관리</li>
             </ul>
-            <div className="foot">VAT 별도</div>
+            <div className="foot">
+              프로젝트 범위와 일정을 확정한 뒤 상세 견적을 안내드립니다. 금액은 VAT 별도 기준입니다.
+            </div>
           </article>
 
           <article className="pcard rv d2">
@@ -60,7 +58,7 @@ export default function Pricing() {
               <span className="badge">별도 계약</span>
             </div>
             <h3>인스타그램 퍼포먼스 대행</h3>
-            <p className="sub">6개월 계약 기준 · 월 3,000,000원</p>
+            <p className="sub">6개월 단위 별도 계약</p>
 
             <div className="prows">
               <div className="prow">
@@ -68,9 +66,7 @@ export default function Pricing() {
                   <b>6개월 운영</b>
                   계정 진단·세팅부터 광고 집행, 월간 리포트까지
                 </div>
-                <div className="amt">
-                  18,000,000<span>원</span>
-                </div>
+                <div className="amt txt">별도 계약 · 맞춤 견적</div>
               </div>
             </div>
 
@@ -81,19 +77,33 @@ export default function Pricing() {
               <li>월간 성과 리포트</li>
             </ul>
             <div className="foot">
-              영상 제작비는 이 금액에 포함되지 않습니다. VAT 별도 · 두 계약을 함께 진행하실 수 있지만 견적은 각각 나갑니다.
+              영상 제작은 이 계약에 포함되지 않는 별도 영역입니다. 두 계약을 함께 진행하실 수 있지만
+              견적은 각각 안내드립니다. 금액은 VAT 별도 기준입니다.
             </div>
           </article>
+        </div>
+
+        <div className="price-cta rv">
+          <p>
+            규모와 목표에 맞춘 패키지 구성과 일정, 견적을 제안서로 정리해 드립니다.
+          </p>
+          <a className="btn btn-primary" href="#contact">
+            맞춤 견적 · 제안서 문의하기 <span className="ar">→</span>
+          </a>
         </div>
 
         <p className="price-note rv">
           <span className="mk">※</span>
           <span>
-            <b>영상과 퍼포먼스는 별개 영역입니다.</b> 1,800만 원은 영상 포함가가 아닙니다. 회신 시에도
-            영상 제작비와 퍼포먼스 대행료를 구분해 안내드립니다. 문의는{" "}
-            <a href={`mailto:${SITE.email}`} style={{ color: "#fff", borderBottom: "1px solid rgba(255,255,255,.35)" }}>
+            <b>영상과 퍼포먼스는 별개 영역입니다.</b> 두 영역을 함께 진행하실 수 있지만 견적은 각각
+            안내드립니다. 문의는{" "}
+            <a
+              href={`mailto:${SITE.email}`}
+              style={{ color: "#fff", borderBottom: "1px solid rgba(255,255,255,.35)" }}
+            >
               {SITE.email}
-            </a>{"로"} 받습니다.
+            </a>
+            {"으로"} 받습니다.
           </span>
         </p>
       </div>

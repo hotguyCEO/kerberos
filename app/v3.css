@@ -337,6 +337,7 @@ body.nav-open{overflow:hidden;}
 .prow .nm b{display:block;font-size:15.5px;color:#fff;font-weight:600;letter-spacing:-.02em;margin-bottom:3px;}
 .prow .amt{font-size:clamp(24px,2.3vw,30px);font-weight:700;letter-spacing:-.035em;line-height:1;font-feature-settings:"tnum";white-space:nowrap;}
 .prow .amt span{font-size:12px;font-weight:400;color:var(--t-dark-3);letter-spacing:.02em;margin-left:6px;}
+.prow .amt.txt{font-size:clamp(17px,1.6vw,21px);font-weight:600;letter-spacing:-.03em;color:#fff;font-feature-settings:normal;}
 .pcard ul{margin-top:24px;display:flex;flex-direction:column;gap:9px;}
 .pcard ul li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.65;color:var(--t-dark-2);font-weight:300;}
 .pcard ul li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;background:var(--orange);}
@@ -344,6 +345,9 @@ body.nav-open{overflow:hidden;}
 .price-note{margin-top:22px;display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line-d);padding:18px 22px;font-size:13px;color:var(--t-dark-2);line-height:1.7;font-weight:300;}
 .price-note b{font-weight:500;color:#fff;}
 .price-note .mk{color:var(--orange);flex:none;font-weight:600;}
+.price-cta{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid var(--line-d);background:var(--ink-2);padding:20px 22px;}
+.price-cta p{font-size:13.5px;color:var(--t-dark-2);font-weight:300;line-height:1.7;}
+.price-cta .btn{height:50px;padding:0 26px;font-size:14px;}
 
 /* ---------- process ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-l);border:1px solid var(--line-l);margin-top:64px;}
@@ -531,6 +535,9 @@ body.modal-open{overflow:hidden;}
   .pcard{padding:26px 22px 28px;}
   .prow{grid-template-columns:1fr;gap:8px;align-items:start;}
   .prow .amt{font-size:26px;}
+  .prow .amt.txt{font-size:16.5px;}
+  .price-cta{padding:18px;gap:14px;}
+  .price-cta .btn{width:100%;}
   .steps{margin-top:36px;grid-template-columns:1fr;}
   .step{padding:24px 22px 26px;}
   .form{padding:24px 20px 24px;}

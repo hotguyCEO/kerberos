@@ -119,8 +119,8 @@ export default function Contact() {
             <div className="done" aria-hidden="false">
               <h4>문의가 접수되었습니다.</h4>
               <p>
-                보내주신 내용은 {SITE.email}으로 접수됩니다. 확인 후 빠른 시일 안에 회신드립니다.
-                급한 건은 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>로 직접 보내주셔도 됩니다.
+                보내 주신 내용은 {SITE.email}으로 접수됩니다. 확인 후 회신드립니다. 급한 문의는{" "}
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>로 직접 보내 주셔도 됩니다.
               </p>
             </div>
           </form>

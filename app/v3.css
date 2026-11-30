@@ -87,6 +87,10 @@ ul{margin:0;padding:0;list-style:none;}
 .lead b{font-weight:500;color:inherit;}
 .small{font-size:14.5px;line-height:1.7;font-weight:400;color:var(--t-light-3);letter-spacing:-.005em;}
 .dark .small{color:var(--t-dark-3);}
+/* 다크 섹션(브랜드 필름·패키지·문의)은 .dark 클래스를 쓰지 않으므로 별도 지정 */
+.showcase .label,.pricing .label,.contact .label{color:var(--t-dark-3);}
+.showcase .lead,.pricing .lead,.contact .lead{color:var(--t-dark-2);}
+.showcase .small,.pricing .small,.contact .small{color:var(--t-dark-3);}
 .sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:end;margin-top:26px;}
 .sec-head .lead{max-width:44ch;padding-bottom:6px;}
 .sec{padding:var(--sec) 0;}

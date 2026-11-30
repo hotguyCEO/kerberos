@@ -606,7 +606,7 @@ body.modal-open{overflow:hidden;}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .rv{opacity:1;transform:none;transition:none;}
-  .film .media img,.card-shot img,.pf-media img{transition:none;}
+  .shot-media img,.cshot-media img,.pf-media img{transition:none;}
 }
 
 /* ---------- responsive ---------- */

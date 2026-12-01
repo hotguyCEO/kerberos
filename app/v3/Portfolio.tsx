@@ -5,7 +5,7 @@ export default function Portfolio() {
     <section className="sec pf-sec" id="portfolio">
       <div className="wrap">
         <p className="label rv">
-          <span className="n">03</span> Portfolio &amp; partners
+          <span className="n">05</span> Portfolio &amp; partners
         </p>
         <div className="sec-head">
           <h2 className="h2 rv d1">

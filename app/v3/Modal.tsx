@@ -33,6 +33,10 @@ export default function Modal() {
           </div>
           <div className="minfo" id="video-info" hidden>
             <dl>
+              <div id="video-client-row" hidden>
+                <dt>클라이언트</dt>
+                <dd id="video-client" />
+              </div>
               <div>
                 <dt>기여도</dt>
                 <dd id="video-role" />

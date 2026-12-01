@@ -5,17 +5,18 @@ export default function Pillars() {
     <section className="pillars" id="business">
       <div className="wrap">
         <p className="label rv">
-          <span className="n">01</span> Business areas
+          <span className="n">01</span> Business areas · Signature service
         </p>
         <div className="sec-head">
           <h2 className="h2 rv d1">
-            제작과 유통, 현장 운영을
+            올인원 솔루션 마케팅,
             <br />
-            한 팀이 담당합니다.
+            한 팀이 끝까지 맡습니다.
           </h2>
           <p className="lead rv d2">
-            콘텐츠 제작과 유통, 오프라인 현장 운영, 성과 측정을 한 팀이 이어서 수행합니다. 네 개 영역은
-            각각 별도 계약으로 진행되며, 같은 제작 기준이 적용됩니다.
+            브랜드 필름과 인스타그램 퍼포먼스, 팝업·전시 기획·운영, 산업별 제작 대응까지 —
+            기획·제작·유통·성과 측정을 한 팀이 끊지 않고 수행하는 올인원 솔루션 마케팅입니다. 네
+            영역은 각각 별도 계약으로 진행되지만, 어떤 조합이든 담당 팀과 제작 기준은 같습니다.
           </p>
         </div>
 

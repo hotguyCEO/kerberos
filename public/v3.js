@@ -121,9 +121,19 @@
   var vInfo = doc.getElementById("video-info");
   var vRole = doc.getElementById("video-role");
   var vPoint = doc.getElementById("video-point");
+  var vClient = doc.getElementById("video-client");
+  var vClientRow = doc.getElementById("video-client-row");
 
-  function showInfo(role, point) {
+  function showInfo(role, point, client) {
     if (!vInfo) return;
+    if (vClientRow) {
+      if (client) {
+        if (vClient) vClient.textContent = client;
+        vClientRow.hidden = false;
+      } else {
+        vClientRow.hidden = true;
+      }
+    }
     if (!role && !point) { vInfo.hidden = true; return; }
     if (vRole) vRole.textContent = role || "";
     if (vPoint) vPoint.textContent = point || "";
@@ -137,9 +147,13 @@
       var ratio = btn.getAttribute("data-orient");
       videoModal.classList.toggle("vertical", ratio === "vertical");
       videoModal.classList.toggle("square", ratio === "square");
+      videoModal.classList.toggle("wide", ratio === "wide");
       if (vTitle) vTitle.textContent = btn.getAttribute("data-title") || "";
       if (vMeta) vMeta.textContent = btn.getAttribute("data-meta") || "";
-      if (vBar) vBar.textContent = self ? "실사 디렉팅 아카이브" : "브랜드 필름";
+      if (vBar) {
+        vBar.textContent =
+          btn.getAttribute("data-bar") || (self ? "실사 디렉팅 아카이브" : "브랜드 필름");
+      }
 
       if (self) {
         /* 자체 호스팅 영상 (실사 디렉팅 아카이브) */
@@ -151,7 +165,7 @@
           if (pr && pr.catch) pr.catch(function () {});
         }
         if (vLink) vLink.hidden = true;
-        showInfo(btn.getAttribute("data-role"), btn.getAttribute("data-point"));
+        showInfo(btn.getAttribute("data-role"), btn.getAttribute("data-point"), btn.getAttribute("data-client"));
       } else {
         var id = btn.getAttribute("data-video");
         if (!id) return;
@@ -165,7 +179,7 @@
           vLink.href = "https://drive.google.com/file/d/" + id + "/view";
         }
         if (frame) frame.src = "https://drive.google.com/file/d/" + id + "/preview";
-        showInfo(null, null);
+        showInfo(null, null, null);
       }
       openModal("video-modal");
     });

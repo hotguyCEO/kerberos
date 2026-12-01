@@ -1,7 +1,15 @@
-import { FILMS, FILM_SPECS, BEAUTY_FILMS, BEAUTY_METRICS, asset } from "./data";
+import {
+  FILMS,
+  FILM_SPECS,
+  BEAUTY_FILMS,
+  BEAUTY_METRICS,
+  FACTORY_FILMS,
+  FACTORY_STEPS,
+  asset,
+} from "./data";
 
 type Film = (typeof FILMS)[number];
-type BeautyFilm = (typeof BEAUTY_FILMS)[number];
+type ArchiveFilm = (typeof BEAUTY_FILMS)[number];
 
 function FilmCard({ film }: { film: Film }) {
   return (
@@ -34,24 +42,28 @@ function FilmCard({ film }: { film: Film }) {
   );
 }
 
-/* 실사 디렉팅 아카이브 카드 — 데스크톱은 마우스 오버 시 5초 무음 프리뷰가
-   포스터 위로 페이드인되고, 클릭하면 모달에서 전체 영상과 기여도를 봅니다.
+/* 실사 디렉팅 아카이브 · 팩토리 필름 공용 카드.
+   데스크톱은 마우스 오버 시 5초 무음 프리뷰가 포스터 위로 페이드인되고,
+   클릭하면 모달에서 전체 영상과 클라이언트·기여도·연출 포인트를 봅니다.
    터치 환경에서는 우하단 PREVIEW 인디케이터가 재생 안내를 대신합니다. */
-function BeautyCard({ film }: { film: BeautyFilm }) {
+function ArchiveCard({ film, bar }: { film: ArchiveFilm; bar: string }) {
+  const wide = film.orient === "wide";
   return (
     <button
-      className="bcard rv"
+      className={`bcard${wide ? " bcard-wide" : ""} rv`}
       type="button"
       data-src={asset(film.full)}
       data-title={film.title}
       data-meta={`${film.category} · ${film.year} · ${film.meta}`}
+      data-bar={bar}
+      data-client={film.client}
       data-role={film.role}
       data-point={film.point}
       data-orient={film.orient}
-      aria-label={`${film.title} 실사 영상 보기`}
+      aria-label={`${film.title} 영상 보기`}
     >
       <span className="bcard-media">
-        <img src={asset(film.poster)} alt={`${film.product} 실사 스틸컷`} loading="lazy" />
+        <img src={asset(film.poster)} alt={`${film.title} 스틸컷`} loading="lazy" />
         <video
           className="bcard-video"
           muted
@@ -73,6 +85,7 @@ function BeautyCard({ film }: { film: BeautyFilm }) {
         <strong className="bcard-title">{film.title}</strong>
         <span className="bcard-sub">{film.product}</span>
         <span className="bcard-year">
+          {film.client ? `${film.client} · ` : ""}
           {film.year} · {film.meta}
         </span>
       </span>
@@ -95,8 +108,9 @@ export default function Showcase() {
         <div className="sec-head">
           <h2 className="h2 rv d1">브랜드 필름</h2>
           <p className="lead rv d2">
-            AI 생성과 제품 실사 합성으로 만든 필름, 그리고 뷰티 브랜드의 모델·제형 실사 디렉팅
-            아카이브를 나눠 담았습니다. 기획·스토리보드·합성·사운드까지 한 팀이 진행합니다.
+            AI 생성과 제품 실사 합성으로 만든 필름, 뷰티 브랜드의 모델·제형 실사 디렉팅 아카이브,
+            그리고 제조공장 촬영까지 나눠 담았습니다. 기획·스토리보드·합성·사운드와 현장 촬영을 한
+            팀이 진행합니다.
           </p>
         </div>
 
@@ -125,7 +139,20 @@ export default function Showcase() {
           >
             <span className="tab-en">Live-Action · K-Beauty</span>
             <span className="tab-ko">실사 디렉팅 아카이브</span>
-            <span className="tab-n">4</span>
+            <span className="tab-n">2</span>
+          </button>
+          <button
+            className="tab"
+            id="tab-factory"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-factory"
+            data-tab-btn="factory"
+          >
+            <span className="tab-en">Factory Film</span>
+            <span className="tab-ko">제조공장 촬영</span>
+            <span className="tab-n">1</span>
           </button>
         </div>
 
@@ -223,15 +250,35 @@ export default function Showcase() {
           </div>
 
           <p className="bdisclaim rv">
-            아래 4편은 AI 생성물이 아닌 실사 촬영·편집물입니다. 켈베로스 영상 디렉터가 BENTON
+            아래 2편은 AI 생성물이 아닌 실사 촬영·편집물입니다. 켈베로스 영상 디렉터가 BENTON
             콘텐츠 제작자로 재직하며 직접 연출·촬영·편집한 이전 경력 레퍼런스로, 현재 프로젝트의
             AI 필름과는 제작 방식이 다릅니다.
           </p>
 
-          <div className="bgrid">
+          <div className="bgrid bgrid-duo">
             {BEAUTY_FILMS.map((f) => (
-              <BeautyCard key={f.id} film={f} />
+              <ArchiveCard key={f.id} film={f} bar="실사 디렉팅 아카이브" />
             ))}
+            <div className="bnote rv">
+              <p className="bnote-k">Archive note</p>
+              <h3>
+                모델 연출과 제형 컷,
+                <br />
+                두 축의 대표작만 남겼습니다.
+              </h3>
+              <p className="bnote-p">
+                모델이 제품을 쓰는 시간(KB–01), 제형이 움직이는 순간(KB–02) — 두 축에서 기준이 되는
+                두 편입니다. 편집 리듬과 색은 촬영 원본 그대로입니다.
+              </p>
+              <dl className="bspecs">
+                {BEAUTY_METRICS.map((m) => (
+                  <div key={m.k}>
+                    <dt>{m.k}</dt>
+                    <dd>{m.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
 
           <div className="bfoot rv">
@@ -239,14 +286,63 @@ export default function Showcase() {
               <span className="only-pc">카드에 마우스를 올리면 5초 무음 프리뷰가 재생됩니다. 클릭하면 전체 영상과 기여도를 볼 수 있습니다.</span>
               <span className="only-mo">카드의 PREVIEW를 탭하면 전체 영상과 기여도를 볼 수 있습니다.</span>
             </p>
-            <dl className="bspecs">
-              {BEAUTY_METRICS.map((m) => (
-                <div key={m.k}>
-                  <dt>{m.k}</dt>
-                  <dd>{m.v}</dd>
-                </div>
-              ))}
-            </dl>
+          </div>
+        </div>
+
+        <div
+          className="panel"
+          id="panel-factory"
+          role="tabpanel"
+          aria-labelledby="tab-factory"
+          data-panel="factory"
+          hidden
+        >
+          <div className="bhead rv">
+            <p className="barchive">
+              <span className="barchive-k">Factory film</span>
+              BENTON 화장품 제조공장 · 2021.02
+            </p>
+            <p className="bmetric">
+              국·영문 자막 <b>2개 언어</b> · 공정 구간 <b>6</b>
+            </p>
+          </div>
+
+          <p className="bdisclaim rv">
+            제조 현장을 직접 촬영·편집한 기록 영상입니다. AI 생성이나 스톡 소재 없이 실제 라인을
+            따라갔고, 촬영은 방역 수칙을 지키며 진행했습니다. 공정을 공개하는 브랜드 콘텐츠에 그대로
+            쓰는 포맷입니다.
+          </p>
+
+          <div className="bgrid bgrid-solo">
+            {FACTORY_FILMS.map((f) => (
+              <ArchiveCard key={f.id} film={f} bar="팩토리 필름 · 제조공장 촬영" />
+            ))}
+            <div className="bnote rv">
+              <p className="bnote-k">Process on camera</p>
+              <h3>
+                원료가 제품이 되기까지,
+                <br />
+                여섯 구간을 그대로.
+              </h3>
+              <ol className="fsteps">
+                {FACTORY_STEPS.map((s) => (
+                  <li key={s.k}>
+                    <span className="k">{s.k}</span>
+                    <span className="v">
+                      {s.v}
+                      <span className="en">{s.en}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
+          <div className="bfoot rv">
+            <p className="bfoot-line">
+              <span className="only-pc">카드에 마우스를 올리면 5초 무음 프리뷰가 재생됩니다. 클릭하면 전체 영상과 기여도를 볼 수 있습니다.</span>
+              <span className="only-mo">카드의 PREVIEW를 탭하면 전체 영상과 기여도를 볼 수 있습니다.</span>
+            </p>
           </div>
         </div>
       </div>

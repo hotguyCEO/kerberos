@@ -19,12 +19,14 @@ export const SITE = {
   domain: "kbrs.co.kr",
 };
 
+/* 섹션 순서: 01 사업영역 → 02 브랜드 필름 → 03 프로세스 → 04 패키지 →
+   05 포트폴리오 & 파트너 → 06 문의. 네비게이션도 같은 순서와 번호를 씁니다. */
 export const NAV = [
   { id: "business", label: "사업영역", num: "01" },
   { id: "film", label: "브랜드 필름", num: "02" },
-  { id: "portfolio", label: "포트폴리오", num: "03" },
+  { id: "process", label: "프로세스", num: "03" },
   { id: "pricing", label: "패키지", num: "04" },
-  { id: "process", label: "프로세스", num: "05" },
+  { id: "portfolio", label: "포트폴리오", num: "05" },
   { id: "contact", label: "문의", num: "06" },
 ];
 
@@ -124,19 +126,21 @@ export const FILMS: Film[] = [
   },
 ];
 
-/* 02 섹션 우측 탭 — LIVE-ACTION · K-BEAUTY.
+/* 02 섹션 탭 2 — LIVE-ACTION · K-BEAUTY.
    김태현 디렉터가 BENTON(2019.11–2021.11) 재직 시절 직접 촬영·편집한
-   실사 레퍼런스 중 4편. AI 생성 필름과 구분하기 위해 별도 탭으로 분리했다.
+   실사 레퍼런스 가운데 모델 연출과 제형 컷의 대표 2편만 남겼다.
+   AI 생성 필름과 구분하기 위해 별도 탭으로 분리했고,
    클립·포스터는 원본에서 4:5로 크롭해 5초 무음 프리뷰로 인코딩한 파일이다. */
 export type BeautyFilm = {
   id: string;
   code: string;
-  category: "모델" | "제품";
+  category: "모델" | "제품" | "공정";
   title: string;
   product: string;
+  client?: string;
   year: string;
   meta: string;
-  orient: "vertical" | "square";
+  orient: "vertical" | "square" | "wide";
   poster: string;
   preview: string;
   full: string;
@@ -162,40 +166,8 @@ export const BEAUTY_FILMS: BeautyFilm[] = [
       "거품이 손등에 닿는 순간과 눈을 감는 표정만으로 세안의 감각을 전달했습니다. 제품 컷보다 쓰는 시간을 먼저 보여 주는 구성입니다.",
   },
   {
-    id: "beauty-snailbee",
-    code: "KB–02",
-    category: "모델",
-    title: "스네일비 에센스 — 손끝에서 얼굴로",
-    product: "BENTON Snail Bee High Content Essence",
-    year: "2021.06",
-    meta: "9:16 · 15초",
-    orient: "vertical",
-    poster: "images/beauty/beauty-snailbee.jpg",
-    preview: "video/beauty/beauty-snailbee.mp4",
-    full: "video/beauty/beauty-snailbee-full.mp4",
-    role: "기획 70% · 촬영 100% · 편집 100%",
-    point:
-      "블랙 앰플과 베이지 배경의 대비를 먼저 잡고, 손끝에서 얼굴로 이어지는 한 컷으로 제품의 점도와 사용감을 설명했습니다.",
-  },
-  {
-    id: "beauty-aloe-gel",
-    code: "KB–03",
-    category: "제품",
-    title: "알로에 수딩 젤 — 제형을 손으로 확인하다",
-    product: "BENTON Aloe Real Cool Soothing Gel",
-    year: "2021.08",
-    meta: "1:1 · 5초",
-    orient: "square",
-    poster: "images/beauty/beauty-aloe-gel.jpg",
-    preview: "video/beauty/beauty-aloe-gel.mp4",
-    full: "video/beauty/beauty-aloe-gel-full.mp4",
-    role: "기획 90% · 촬영 100% · 편집 100%",
-    point:
-      "노란 배경 위에서 손이 젤을 들어 올리는 한 컷입니다. 조명 하나로 제형의 탄성과 투명도를 잡아, 카탈로그 없이도 쿨링 라인이 읽히게 만들었습니다.",
-  },
-  {
     id: "beauty-carrot-oil",
-    code: "KB–04",
+    code: "KB–02",
     category: "제품",
     title: "캐롯 멀티 오일 — 한 방울의 밀도",
     product: "BENTON Let's Carrot Multi Oil",
@@ -209,6 +181,40 @@ export const BEAUTY_FILMS: BeautyFilm[] = [
     point:
       "오렌지를 배경 컬러로 쓴 제형 컷입니다. 드로퍼에서 떨어지는 한 방울과 손등의 광을 이어 붙여, 텍스처만으로 라인을 기억하게 만들었습니다.",
   },
+];
+
+/* 02 섹션 탭 3 — FACTORY FILM · 제조공장 촬영.
+   같은 감독의 제조공정 기록 영상. 현장 촬영본을 그대로 쓰기 위해
+   원본(YouTube)에서 5초 무음 프리뷰와 전체 재생용 640×360 파일로 인코딩했다.
+   포스터는 영상 오프닝 타이틀 컷. */
+export const FACTORY_FILMS: BeautyFilm[] = [
+  {
+    id: "factory-benton",
+    code: "FF–01",
+    category: "공정",
+    title: "화장품 제조공정 랜선투어",
+    product: "벤튼 제품은 이렇게 만듭니다",
+    client: "BENTON Cosmetic · 벤튼",
+    year: "2021.02",
+    meta: "16:9 · 2분 9초",
+    orient: "wide",
+    poster: "images/factory/factory-benton.jpg",
+    preview: "video/factory/factory-benton.mp4",
+    full: "video/factory/factory-benton-full.mp4",
+    role: "촬영 100% · 편집 100%",
+    point:
+      "원료 분산에서 혼합, 미생물 검사, 제형 충전, 단상자 포장·밀봉, 박스 포장, 창고 보관까지 실제 공정 순서를 그대로 따라갑니다. 구간마다 국·영문 자막으로 공정명을 고정해, 한 번 보고 제품이 만들어지는 흐름을 이해할 수 있게 구성했습니다.",
+  },
+];
+
+/* 공장 촬영본이 거치는 공정 순서 — 탭 3 설명 패널에 그대로 씁니다. */
+export const FACTORY_STEPS = [
+  { k: "01", v: "원료 분산", en: "Raw material dispersion" },
+  { k: "02", v: "혼합", en: "Compounding" },
+  { k: "03", v: "미생물 검사", en: "Microbial testing" },
+  { k: "04", v: "제형 충전", en: "Formula filling" },
+  { k: "05", v: "단상자 포장·밀봉", en: "Packaging & sealing" },
+  { k: "06", v: "박스 포장 · 창고 보관", en: "Box packing & storage" },
 ];
 
 export const BEAUTY_METRICS = [
@@ -225,7 +231,7 @@ export const FILM_SPECS = [
   { k: "대응 산업", v: "F&B · 장비 · 뷰티 · 리빙 · 펫" },
 ];
 
-/* 03 포트폴리오는 대표 1건(이미지) + 나머지 6건(이력 리스트)로만 보여 줍니다.
+/* 05 포트폴리오는 대표 1건(이미지) + 나머지 6건(이력 리스트)로만 보여 줍니다.
    사진 카드 7장 그리드를 없애 섹션 높이와 시각적 비중을 줄인 구성입니다. */
 export const PF_FEATURED = {
   title: "열혈사제2",

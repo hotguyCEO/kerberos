@@ -45,7 +45,16 @@ export default function Hero() {
       </div>
 
       <div className="hero-band">
-        <img src={asset("img/film-macaron-band.jpg")} alt="마카롱 브랜드 필름 스틸컷" />
+        <video
+          src={asset("video/hero-macaron.mp4")}
+          poster={asset("img/film-macaron-band.jpg")}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-label="마카롱 브랜드 필름 자동재생 영상"
+        />
         <span className="cap">Brand Film 2026 — 마카롱 · 디저트 / 46초</span>
       </div>
     </section>

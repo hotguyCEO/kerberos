@@ -55,7 +55,7 @@ export default function Hero() {
           preload="auto"
           aria-label="마카롱 브랜드 필름 자동재생 영상"
         />
-        <span className="cap">Brand Film 2026 — 마카롱 · 디저트 / 46초</span>
+        <span className="cap">Brand Film 2026 — 마카롱 · 디저트 / 42초</span>
       </div>
     </section>
   );

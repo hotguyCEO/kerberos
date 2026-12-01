@@ -4,14 +4,21 @@
   var doc = document;
   doc.documentElement.classList.add("js");
 
-  /* ---------- header border on scroll ---------- */
+  /* ---------- header: transparent over the hero film, white after it ---------- */
   var hd = doc.getElementById("site-header");
+  var heroEl = doc.getElementById("top");
   function onScroll() {
     if (!hd) return;
-    if (window.scrollY > 8) hd.classList.add("is-stuck");
-    else hd.classList.remove("is-stuck");
+    var y = window.scrollY;
+    hd.classList.toggle("is-stuck", y > 8);
+    var over = false;
+    if (heroEl && heroEl.classList.contains("hero")) {
+      over = heroEl.getBoundingClientRect().bottom > hd.offsetHeight + 1;
+    }
+    hd.classList.toggle("over-hero", over);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
   onScroll();
 
   /* ---------- mobile nav ---------- */

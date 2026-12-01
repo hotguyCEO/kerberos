@@ -3,6 +3,21 @@ import { asset } from "./data";
 export default function Hero() {
   return (
     <section className="hero" id="top">
+      <div className="hero-media" aria-hidden="true">
+        <video
+          src={asset("video/hero-macaron.mp4")}
+          poster={asset("img/film-macaron-band.jpg")}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          tabIndex={-1}
+        />
+        <span className="hero-grain" />
+      </div>
+      <span className="hero-scrim" aria-hidden="true" />
+
       <div className="wrap hero-top">
         <div className="hero-in">
           <p className="eyebrow">
@@ -42,20 +57,6 @@ export default function Hero() {
             <dd>프로젝트별 맞춤 견적 · 상세 제안서 제공</dd>
           </div>
         </dl>
-      </div>
-
-      <div className="hero-band">
-        <video
-          src={asset("video/hero-macaron.mp4")}
-          poster={asset("img/film-macaron-band.jpg")}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-label="마카롱 브랜드 필름 자동재생 영상"
-        />
-        <span className="cap">Brand Film 2026 — 마카롱 · 디저트 / 42초</span>
       </div>
     </section>
   );

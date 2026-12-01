@@ -3,10 +3,11 @@ import { SITE, NAV, asset } from "./data";
 export default function Header() {
   return (
     <>
-      <header className="hd" id="site-header">
+      <header className="hd over-hero" id="site-header">
         <div className="wrap hd-in">
           <a className="hd-logo" href="#top" aria-label="켈베로스 홈으로">
-            <img src={asset("img/logo-word-dark.png")} alt="KERBEROS" width={1226} height={132} />
+            <img className="lg-dark" src={asset("img/logo-word-dark.png")} alt="KERBEROS" width={1226} height={132} />
+            <img className="lg-light" src={asset("img/logo-word-light.png")} alt="" width={1226} height={132} aria-hidden="true" />
           </a>
           <nav className="hd-nav" aria-label="주요 메뉴">
             {NAV.map((n) => (

@@ -282,7 +282,7 @@ export default function Showcase() {
 
           <div className="bfoot rv">
             <p className="bfoot-line">
-              <span className="only-pc">마우스를 올리면 5초 프리뷰, 누르면 전체 영상과 기여도가 열립니다.</span>
+              <span className="only-pc">마우스를 올리면 5초 프리뷰, 누르면 전체 영상이 열립니다.</span>
               <span className="only-mo">카드를 누르면 전체 영상과 기여도가 열립니다.</span>
             </p>
           </div>
@@ -339,7 +339,7 @@ export default function Showcase() {
 
           <div className="bfoot rv">
             <p className="bfoot-line">
-              <span className="only-pc">마우스를 올리면 5초 프리뷰, 누르면 전체 영상과 기여도가 열립니다.</span>
+              <span className="only-pc">마우스를 올리면 5초 프리뷰, 누르면 전체 영상이 열립니다.</span>
               <span className="only-mo">카드를 누르면 전체 영상과 기여도가 열립니다.</span>
             </p>
           </div>

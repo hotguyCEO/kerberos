@@ -124,6 +124,100 @@ export const FILMS: Film[] = [
   },
 ];
 
+/* 02 섹션 우측 탭 — LIVE-ACTION · K-BEAUTY.
+   김태현 디렉터가 BENTON(2019.11–2021.11) 재직 시절 직접 촬영·편집한
+   실사 레퍼런스 중 4편. AI 생성 필름과 구분하기 위해 별도 탭으로 분리했다.
+   클립·포스터는 원본에서 4:5로 크롭해 5초 무음 프리뷰로 인코딩한 파일이다. */
+export type BeautyFilm = {
+  id: string;
+  code: string;
+  category: "모델" | "제품";
+  title: string;
+  product: string;
+  year: string;
+  meta: string;
+  orient: "vertical" | "square";
+  poster: string;
+  preview: string;
+  full: string;
+  role: string;
+  point: string;
+};
+
+export const BEAUTY_FILMS: BeautyFilm[] = [
+  {
+    id: "beauty-green-tea",
+    code: "KB–01",
+    category: "모델",
+    title: "그린티 클렌징 폼 — 세안의 감각",
+    product: "BENTON Deep Green Tea Cleansing Foam",
+    year: "2021.05",
+    meta: "9:16 · 16초",
+    orient: "vertical",
+    poster: "images/beauty/beauty-green-tea.jpg",
+    preview: "video/beauty/beauty-green-tea.mp4",
+    full: "video/beauty/beauty-green-tea-full.mp4",
+    role: "기획 70% · 촬영 100% · 편집 100%",
+    point:
+      "거품이 손등에 닿는 순간과 눈을 감는 표정만으로 세안의 감각을 전달했습니다. 제품 컷보다 쓰는 시간을 먼저 보여 주는 구성입니다.",
+  },
+  {
+    id: "beauty-snailbee",
+    code: "KB–02",
+    category: "모델",
+    title: "스네일비 에센스 — 손끝에서 얼굴로",
+    product: "BENTON Snail Bee High Content Essence",
+    year: "2021.06",
+    meta: "9:16 · 15초",
+    orient: "vertical",
+    poster: "images/beauty/beauty-snailbee.jpg",
+    preview: "video/beauty/beauty-snailbee.mp4",
+    full: "video/beauty/beauty-snailbee-full.mp4",
+    role: "기획 70% · 촬영 100% · 편집 100%",
+    point:
+      "블랙 앰플과 베이지 배경의 대비를 먼저 잡고, 손끝에서 얼굴로 이어지는 한 컷으로 제품의 점도와 사용감을 설명했습니다.",
+  },
+  {
+    id: "beauty-aloe-gel",
+    code: "KB–03",
+    category: "제품",
+    title: "알로에 수딩 젤 — 제형을 손으로 확인하다",
+    product: "BENTON Aloe Real Cool Soothing Gel",
+    year: "2021.08",
+    meta: "1:1 · 5초",
+    orient: "square",
+    poster: "images/beauty/beauty-aloe-gel.jpg",
+    preview: "video/beauty/beauty-aloe-gel.mp4",
+    full: "video/beauty/beauty-aloe-gel-full.mp4",
+    role: "기획 90% · 촬영 100% · 편집 100%",
+    point:
+      "노란 배경 위에서 손이 젤을 들어 올리는 한 컷입니다. 조명 하나로 제형의 탄성과 투명도를 잡아, 카탈로그 없이도 쿨링 라인이 읽히게 만들었습니다.",
+  },
+  {
+    id: "beauty-carrot-oil",
+    code: "KB–04",
+    category: "제품",
+    title: "캐롯 멀티 오일 — 한 방울의 밀도",
+    product: "BENTON Let's Carrot Multi Oil",
+    year: "2021.12",
+    meta: "1:1 · 14초",
+    orient: "square",
+    poster: "images/beauty/beauty-carrot-oil.jpg",
+    preview: "video/beauty/beauty-carrot-oil.mp4",
+    full: "video/beauty/beauty-carrot-oil-full.mp4",
+    role: "기획 90% · 촬영 100% · 편집 100%",
+    point:
+      "오렌지를 배경 컬러로 쓴 제형 컷입니다. 드로퍼에서 떨어지는 한 방울과 손등의 광을 이어 붙여, 텍스처만으로 라인을 기억하게 만들었습니다.",
+  },
+];
+
+export const BEAUTY_METRICS = [
+  { k: "재직", v: "2019.11 – 2021.11" },
+  { k: "평균 조회수", v: "3배 상승" },
+  { k: "채널 팔로워", v: "2만 → 4.5만" },
+  { k: "제작 편수", v: "150편 이상" },
+];
+
 export const FILM_SPECS = [
   { k: "납품 비율", v: "9:16 · 4:5 · 16:9" },
   { k: "제작 기간", v: "착수 후 2주 이내" },

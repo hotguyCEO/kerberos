@@ -7,12 +7,15 @@ export default function Modal() {
         <div className="veil" data-close="video" />
         <div className="box">
           <div className="bar">
-            <span className="bar-t">브랜드 필름</span>
+            <span className="bar-t" id="video-bar">
+              브랜드 필름
+            </span>
             <button className="close" type="button" data-close="video" aria-label="닫기">
               닫기 ×
             </button>
           </div>
           <div className="frame">
+            <video id="video-native" className="native" controls playsInline preload="none" />
             <iframe
               id="video-frame"
               title="브랜드 필름 재생"
@@ -27,6 +30,18 @@ export default function Modal() {
             <a id="video-link" href="#film" target="_blank" rel="noopener noreferrer">
               새 창에서 열기
             </a>
+          </div>
+          <div className="minfo" id="video-info" hidden>
+            <dl>
+              <div>
+                <dt>기여도</dt>
+                <dd id="video-role" />
+              </div>
+              <div>
+                <dt>연출 포인트</dt>
+                <dd id="video-point" />
+              </div>
+            </dl>
           </div>
         </div>
       </div>

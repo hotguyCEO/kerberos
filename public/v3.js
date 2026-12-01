@@ -76,6 +76,13 @@
     if (m.id === "video-modal") {
       var f = doc.getElementById("video-frame");
       if (f) f.src = "about:blank";
+      var nv = doc.getElementById("video-native");
+      if (nv) {
+        try { nv.pause(); } catch (e) {}
+        nv.removeAttribute("src");
+        try { nv.load(); } catch (e) {}
+      }
+      m.classList.remove("is-native");
     }
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -99,22 +106,137 @@
   /* ---------- film modal ---------- */
   var videoModal = doc.getElementById("video-modal");
   var frame = doc.getElementById("video-frame");
+  var nativePlayer = doc.getElementById("video-native");
   var vTitle = doc.getElementById("video-title");
   var vMeta = doc.getElementById("video-meta");
   var vLink = doc.getElementById("video-link");
+  var vBar = doc.getElementById("video-bar");
+  var vInfo = doc.getElementById("video-info");
+  var vRole = doc.getElementById("video-role");
+  var vPoint = doc.getElementById("video-point");
 
-  [].slice.call(doc.querySelectorAll("[data-video]")).forEach(function (btn) {
+  function showInfo(role, point) {
+    if (!vInfo) return;
+    if (!role && !point) { vInfo.hidden = true; return; }
+    if (vRole) vRole.textContent = role || "";
+    if (vPoint) vPoint.textContent = point || "";
+    vInfo.hidden = false;
+  }
+
+  [].slice.call(doc.querySelectorAll("[data-video], [data-src]")).forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-video");
-      if (!id || !videoModal) return;
+      var self = btn.getAttribute("data-src");
+      if (!videoModal) return;
       var ratio = btn.getAttribute("data-orient");
       videoModal.classList.toggle("vertical", ratio === "vertical");
+      videoModal.classList.toggle("square", ratio === "square");
       if (vTitle) vTitle.textContent = btn.getAttribute("data-title") || "";
       if (vMeta) vMeta.textContent = btn.getAttribute("data-meta") || "";
-      if (vLink) vLink.href = "https://drive.google.com/file/d/" + id + "/view";
-      if (frame) frame.src = "https://drive.google.com/file/d/" + id + "/preview";
+      if (vBar) vBar.textContent = self ? "실사 디렉팅 아카이브" : "브랜드 필름";
+
+      if (self) {
+        /* 자체 호스팅 영상 (실사 디렉팅 아카이브) */
+        videoModal.classList.add("is-native");
+        if (frame) frame.src = "about:blank";
+        if (nativePlayer) {
+          nativePlayer.src = self;
+          var pr = nativePlayer.play();
+          if (pr && pr.catch) pr.catch(function () {});
+        }
+        if (vLink) vLink.hidden = true;
+        showInfo(btn.getAttribute("data-role"), btn.getAttribute("data-point"));
+      } else {
+        var id = btn.getAttribute("data-video");
+        if (!id) return;
+        videoModal.classList.remove("is-native");
+        if (nativePlayer) {
+          try { nativePlayer.pause(); } catch (e) {}
+          nativePlayer.removeAttribute("src");
+        }
+        if (vLink) {
+          vLink.hidden = false;
+          vLink.href = "https://drive.google.com/file/d/" + id + "/view";
+        }
+        if (frame) frame.src = "https://drive.google.com/file/d/" + id + "/preview";
+        showInfo(null, null);
+      }
       openModal("video-modal");
     });
+  });
+
+  /* ---------- 02 섹션 탭 (AI brand film ⇄ LIVE-ACTION · K-BEAUTY) ---------- */
+  var showcase = doc.getElementById("film");
+  if (showcase) {
+    var tabBtns = [].slice.call(showcase.querySelectorAll("[data-tab-btn]"));
+    var panels = [].slice.call(showcase.querySelectorAll("[data-panel]"));
+    function setTab(name) {
+      showcase.setAttribute("data-tab", name);
+      tabBtns.forEach(function (b) {
+        var on = b.getAttribute("data-tab-btn") === name;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      panels.forEach(function (p) {
+        var on = p.getAttribute("data-panel") === name;
+        p.classList.toggle("is-on", on);
+        if (on) p.removeAttribute("hidden");
+        else p.setAttribute("hidden", "");
+      });
+      /* 탭을 바꾸면 재생 중인 호버 프리뷰를 멈춥니다 */
+      [].slice.call(showcase.querySelectorAll(".bcard.is-live")).forEach(function (c) {
+        var v = c.querySelector(".bcard-video");
+        if (v) { try { v.pause(); v.currentTime = 0; } catch (e) {} }
+        c.classList.remove("is-live");
+      });
+    }
+    tabBtns.forEach(function (b) {
+      b.addEventListener("click", function () { setTab(b.getAttribute("data-tab-btn")); });
+      b.addEventListener("keydown", function (e) {
+        if (e.key !=="ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        var i = tabBtns.indexOf(b);
+        var next = tabBtns[(i + (e.key === "ArrowRight" ? 1 : tabBtns.length - 1)) % tabBtns.length];
+        next.focus(); setTab(next.getAttribute("data-tab-btn"));
+      });
+    });
+  }
+
+  /* ---------- 실사 디렉팅 카드 호버 프리뷰 ---------- */
+  var canHover = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)").matches : true;
+  var calm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
+  function stopPreview(card) {
+    var v = card.querySelector(".bcard-video");
+    card.classList.remove("is-live");
+    if (!v) return;
+    try { v.pause(); v.currentTime = 0; } catch (e) {}
+  }
+  function startPreview(card) {
+    if (!canHover || calm) return;
+    var v = card.querySelector(".bcard-video");
+    if (!v) return;
+    [].slice.call(doc.querySelectorAll(".bcard.is-live")).forEach(function (c) {
+      if (c !== card) stopPreview(c);
+    });
+    var src = v.getAttribute("data-preview");
+    if (!src) return;
+    if (!v.getAttribute("src")) { v.setAttribute("src", src); v.load(); }
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+    card.classList.add("is-live");
+  }
+  [].slice.call(doc.querySelectorAll(".bcard")).forEach(function (card) {
+    card.addEventListener("mouseenter", function () { startPreview(card); });
+    card.addEventListener("mouseleave", function () { stopPreview(card); });
+    card.addEventListener("focus", function () { startPreview(card); });
+    card.addEventListener("blur", function () { stopPreview(card); });
+  });
+  doc.addEventListener("visibilitychange", function () {
+    if (doc.hidden) {
+      [].slice.call(doc.querySelectorAll(".bcard.is-live")).forEach(function (c) {
+        var v = c.querySelector(".bcard-video");
+        if (v) { try { v.pause(); } catch (e) {} }
+      });
+    }
   });
 
   /* ---------- policy ---------- */

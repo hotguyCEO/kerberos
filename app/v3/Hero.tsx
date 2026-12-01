@@ -30,8 +30,8 @@ export default function Hero() {
             가장 빠르게, 가장 선명하게
           </h1>
           <p className="lead">
-            전문 비주얼 콘텐츠팀을 운용하며 기획·제작·집행·성과까지 한 팀이 맡습니다. AI 브랜드
-            필름과 인스타그램 퍼포먼스, 팝업·전시까지 아우르는 브랜드 프로덕션 &amp; 마케팅입니다.
+            비주얼 콘텐츠 제작팀을 직접 운영하며 기획·제작·집행·성과까지 맡습니다. AI 브랜드 필름과
+            인스타그램 퍼포먼스, 팝업·전시를 아우르는 브랜드 프로덕션 &amp; 마케팅입니다.
           </p>
           <div className="hero-cta">
             <a className="btn btn-primary" href="#contact">

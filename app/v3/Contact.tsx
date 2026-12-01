@@ -11,11 +11,10 @@ export default function Contact() {
           <h2 className="h2 rv d1">
             제품 사진과 희망 일정을
             <br />
-            보내 주시면 검토합니다.
+            보내 주시면 검토해 회신드립니다.
           </h2>
           <p className="lead rv d2">
-            스토리보드 초안을 먼저 보내드리고, 방향이 확정되면 착수합니다. 아래 양식은 공식 문의 채널로
-            바로 접수됩니다.
+            스토리보드 초안을 먼저 보내드리고, 방향이 확정되면 착수합니다. 문의는 아래 양식으로 받습니다.
           </p>
         </div>
 
@@ -26,7 +25,7 @@ export default function Contact() {
                 <dt>Email</dt>
                 <dd>
                   <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-                  <span>공식 문의는 이 주소 하나로 받습니다.</span>
+                  <span>모든 공식 문의는 이 주소로 받습니다.</span>
                 </dd>
               </div>
               <div>
@@ -92,7 +91,7 @@ export default function Contact() {
                   <label htmlFor="f-industry">
                     산업군<i>*</i>
                   </label>
-                  <input id="f-industry" name={FORM.entries.industry} type="text" required placeholder="예) F&B / 카페 장비 / 뷰티" maxLength={40} />
+                  <input id="f-industry" name={FORM.entries.industry} type="text" required placeholder="예) F&B · 카페 장비 · 뷰티" maxLength={40} />
                 </div>
                 <div className="field full">
                   <label htmlFor="f-inquiry">
@@ -102,7 +101,7 @@ export default function Contact() {
                     id="f-inquiry"
                     name={FORM.entries.inquiry}
                     required
-                    placeholder="제품과 희망 일정을 간단히 적어 주세요. (40자 내외)"
+                    placeholder="제품과 희망 일정을 간단히 적어 주세요."
                     maxLength={200}
                   />
                 </div>
@@ -119,7 +118,7 @@ export default function Contact() {
             <div className="done" aria-hidden="false">
               <h4>문의가 접수되었습니다.</h4>
               <p>
-                보내 주신 내용은 {SITE.email}으로 접수됩니다. 확인 후 회신드립니다. 급한 문의는{" "}
+                보내 주신 내용은 확인 후 회신드립니다. 급한 문의는{" "}
                 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>로 직접 보내 주셔도 됩니다.
               </p>
             </div>

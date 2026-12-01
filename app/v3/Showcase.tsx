@@ -108,8 +108,8 @@ export default function Showcase() {
         <div className="sec-head">
           <h2 className="h2 rv d1">브랜드 필름</h2>
           <p className="lead rv d2">
-            AI 생성과 실사 합성으로 만든 브랜드 필름, 뷰티 브랜드의 실사 디렉팅 아카이브, 제조공장 촬영을
-            나눠 담았습니다.
+            AI 생성과 실사 합성으로 만든 브랜드 필름, 뷰티 브랜드의 실사 디렉팅 아카이브, 제조공장 촬영
+            기록을 세 갈래로 나눴습니다.
           </p>
         </div>
 
@@ -226,7 +226,7 @@ export default function Showcase() {
           </div>
 
           <p className="film-foot small rv">
-            모든 필름은 원본 화질로 재생됩니다.
+            모든 필름은 클릭하면 전체 영상으로 재생됩니다.
           </p>
         </div>
 
@@ -243,15 +243,12 @@ export default function Showcase() {
               <span className="barchive-k">Director directing archive</span>
               BENTON · 2019.11 – 2021.11
             </p>
-            <p className="bmetric">
-              평균 조회수 <b>3배</b> · 채널 팔로워 <b>2만 → 4.5만</b>
-            </p>
           </div>
 
           <p className="bdisclaim rv">
             아래 2편은 AI 생성물이 아닌 실사 촬영·편집물입니다. 켈베로스 영상 디렉터가 BENTON
-            콘텐츠 제작자로 재직하며 직접 연출·촬영·편집한 이전 경력 레퍼런스로, 현재 프로젝트의
-            AI 필름과는 제작 방식이 다릅니다.
+            콘텐츠 제작자로 재직하며 직접 연출·촬영·편집한 경력 레퍼런스이며, 현재 프로젝트의 AI
+            필름과는 제작 방식이 다릅니다.
           </p>
 
           <div className="bgrid bgrid-duo">
@@ -266,7 +263,7 @@ export default function Showcase() {
                 두 축의 대표작만 남겼습니다.
               </h3>
               <p className="bnote-p">
-                모델이 제품을 쓰는 시간(KB–01), 제형이 움직이는 순간(KB–02) — 두 축에서 기준이 되는
+                모델이 제품을 쓰는 시간(KB–01)과 제형이 움직이는 순간(KB–02) — 각 축의 기준이 되는
                 두 편입니다. 편집 리듬과 색은 촬영 원본 그대로입니다.
               </p>
               <dl className="bspecs">
@@ -302,14 +299,14 @@ export default function Showcase() {
               BENTON 화장품 제조공장 · 2021.02
             </p>
             <p className="bmetric">
-              국·영문 자막 <b>2개 언어</b> · 공정 구간 <b>6</b>
+              국·영문 자막 · 공정 <b>6개</b> 구간
             </p>
           </div>
 
           <p className="bdisclaim rv">
             제조 현장을 직접 촬영·편집한 기록 영상입니다. AI 생성이나 스톡 소재 없이 실제 라인을
             따라갔고, 촬영은 방역 수칙을 지키며 진행했습니다. 공정을 공개하는 브랜드 콘텐츠에 그대로
-            쓰는 포맷입니다.
+            쓸 수 있는 포맷입니다.
           </p>
 
           <div className="bgrid bgrid-solo">

@@ -36,7 +36,7 @@ export const PILLARS = [
     title: "AI 하이브리드 브랜드 필름",
     en: "AI Brand Film",
     body:
-      "기획·스토리보드, 제품 실사 컷 정밀 합성, 성우·사운드까지 한 팀이 담당합니다. 착수 후 2주 이내에 세 가지 비율로 납품합니다.",
+      "기획·스토리보드부터 제품 실사 컷 정밀 합성, 성우·사운드까지 한 팀이 담당합니다. 착수 후 2주 이내에 세 가지 비율로 납품합니다.",
     tags: ["기획·스토리보드", "정밀 합성", "사운드", "2주 이내", "3개 비율"],
   },
   {
@@ -52,15 +52,15 @@ export const PILLARS = [
     title: "팝업 · 전시 · 브랜드 경험",
     en: "Pop-up & Exhibition",
     body:
-      "스타필드, 코코하, 농심, 서울 스트로베리 페스타 등 오프라인 현장에서 쌓은 기획·운영 역량으로 공간 설계부터 사후 집계까지 맡습니다.",
+      "스타필드, 코코하, 농심, 서울스트로베리페스타 등 현장에서 쌓은 기획·운영 역량으로 공간 설계부터 사후 집계까지 맡습니다.",
     tags: ["팝업스토어", "전시·박람회", "프로모션", "현장 운영"],
   },
   {
     num: "04",
-    title: "전 산업 분야 대응",
+    title: "산업별 제작",
     en: "Any Industry",
     body:
-      "F&B와 장비를 비롯해 뷰티, 리빙, 펫, 가전까지 대응합니다. 제품 실사 컷이 있으면 같은 합성 기준을 적용합니다.",
+      "F&B와 장비부터 뷰티, 리빙, 펫, 가전까지. 제품 실사 컷이 있으면 같은 합성 기준을 그대로 적용합니다.",
     tags: ["F&B", "뷰티", "리빙", "펫", "가전", "라이프스타일"],
   },
 ];
@@ -85,7 +85,7 @@ export const FILMS: Film[] = [
     code: "KF–01",
     src: "img/film-fruit.jpg",
     title: "과채 · 음료 브랜드 필름",
-    client: "자체 스펙 필름",
+    client: "자체 제작",
     format: "16:9",
     duration: "10초",
     orient: "wide",
@@ -203,7 +203,7 @@ export const FACTORY_FILMS: BeautyFilm[] = [
     full: "video/factory/factory-benton-full.mp4",
     role: "촬영 100% · 편집 100%",
     point:
-      "원료 분산에서 혼합, 미생물 검사, 제형 충전, 단상자 포장·밀봉, 박스 포장, 창고 보관까지 실제 공정 순서를 그대로 따라갑니다. 구간마다 국·영문 자막으로 공정명을 고정해, 한 번 보고 제품이 만들어지는 흐름을 이해할 수 있게 구성했습니다.",
+      "원료 분산에서 혼합, 미생물 검사, 제형 충전, 단상자 포장·밀봉, 박스 포장·창고 보관까지 실제 공정 순서를 그대로 따라갑니다. 구간마다 국·영문 자막으로 공정명을 고정해, 한 번 보고 제품이 만들어지는 흐름을 이해할 수 있게 구성했습니다.",
   },
 ];
 
@@ -218,7 +218,6 @@ export const FACTORY_STEPS = [
 ];
 
 export const BEAUTY_METRICS = [
-  { k: "재직", v: "2019.11 – 2021.11" },
   { k: "평균 조회수", v: "3배 상승" },
   { k: "채널 팔로워", v: "2만 → 4.5만" },
   { k: "제작 편수", v: "150편 이상" },
@@ -256,7 +255,7 @@ export const PF_HISTORY: PortfolioRow[] = [
   { year: "2024.10", client: "㈜이안스푸드글로벌", project: "삼열이네 전시", role: "기획·운영" },
   { year: "2024.09", client: "농심", project: "빵부장 캐릭터 프로모션", role: "현장 진행" },
   { year: "2024.01", client: "서울스트로베리페스타", project: "SETEC 전시 주최", role: "기획·운영 총괄" },
-  { year: "2023.10", client: "마법의딸기", project: "체험형 전시", role: "기획·운영" },
+  { year: "2023.10", client: "매직스트로베리", project: "체험형 전시", role: "기획·운영" },
 ];
 
 export type Partner = { name: string; logo: string; h: number };
@@ -266,9 +265,9 @@ export const PARTNERS: Partner[] = [
   { name: "코코하", logo: "kokohaa-logo.png", h: 22 },
   { name: "농심", logo: "nongshim-logo.png", h: 32 },
   { name: "길스토리", logo: "gilstory-logo.png", h: 26 },
-  { name: "이지푸드글로벌", logo: "easyfood-global-logo.png", h: 44 },
+  { name: "이안스푸드글로벌", logo: "easyfood-global-logo.png", h: 44 },
   { name: "셀롱디저트", logo: "selong-dessert-logo.png", h: 48 },
-  { name: "서울딸기축제", logo: "seoul-strawberry-festa-logo.png", h: 44 },
+  { name: "서울스트로베리페스타", logo: "seoul-strawberry-festa-logo.png", h: 44 },
   { name: "나따오비까", logo: "nattaobica-logo.png", h: 44 },
   { name: "매직스트로베리", logo: "magic-strawberry-logo.png", h: 44 },
   { name: "에이빙뉴스네트워크", logo: "aving-news-network-logo.png", h: 26 },
@@ -287,17 +286,17 @@ export const STEPS = [
   {
     num: "02",
     title: "스토리보드 · 스틸컷 확정",
-    body: "컷 구성과 톤을 스틸컷으로 먼저 합의합니다. 방향은 이 단계에서 정해집니다.",
+    body: "컷 구성과 톤을 스틸컷으로 먼저 합의합니다. 방향은 이 단계에서 확정됩니다.",
   },
   {
     num: "03",
     title: "1차 시안 검수",
-    body: "1차 시안으로 질감과 라벨, 색을 확인하고 수정을 반영합니다.",
+    body: "질감·라벨·색을 1차 시안에서 확인하고, 수정 사항을 반영합니다.",
   },
   {
     num: "04",
     title: "최종 납품",
-    body: "9:16 · 4:5 · 16:9 세 비율로 납품합니다. 편집 없이 바로 집행할 수 있는 상태입니다.",
+    body: "9:16 · 4:5 · 16:9 세 비율로 납품합니다. 다시 손대지 않고 바로 집행할 수 있는 상태입니다.",
   },
 ];
 

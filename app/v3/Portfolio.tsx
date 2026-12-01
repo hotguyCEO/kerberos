@@ -14,9 +14,8 @@ export default function Portfolio() {
             기획·운영 레퍼런스
           </h2>
           <p className="lead rv d2">
-            2023년부터 2025년까지 진행한 팝업·전시·프로모션 일곱 건 가운데 대표 프로젝트 한 건과 주요 이력을
-            정리했습니다. 현장에서 검증된 운영 역량은 영상 제작과 퍼포먼스 마케팅에도 동일한 기준으로
-            적용됩니다.
+            2023년부터 2025년까지의 팝업·전시·프로모션 가운데 대표 1건과 주요 이력 6건입니다. 현장에서
+            검증된 운영 기준은 영상 제작과 퍼포먼스 마케팅에도 그대로 적용합니다.
           </p>
         </div>
 
@@ -77,7 +76,7 @@ export default function Portfolio() {
           <div className="pgrid2">
             {PARTNERS.map((p) => (
               <div className="tile" key={p.logo}>
-                <img src={asset(`partners/${p.logo}`)} alt={`${p.name} 로고`} loading="lazy" />
+                <img src={asset(`partners/${p.logo}`)} alt={`${p.name} 로고`} loading="lazy" style={{ maxHeight: p.h }} />
               </div>
             ))}
           </div>

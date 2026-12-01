@@ -108,9 +108,8 @@ export default function Showcase() {
         <div className="sec-head">
           <h2 className="h2 rv d1">브랜드 필름</h2>
           <p className="lead rv d2">
-            AI 생성과 제품 실사 합성으로 만든 필름, 뷰티 브랜드의 모델·제형 실사 디렉팅 아카이브,
-            그리고 제조공장 촬영까지 나눠 담았습니다. 기획·스토리보드·합성·사운드와 현장 촬영을 한
-            팀이 진행합니다.
+            AI 생성과 실사 합성으로 만든 브랜드 필름, 뷰티 브랜드의 실사 디렉팅 아카이브, 제조공장 촬영을
+            나눠 담았습니다.
           </p>
         </div>
 
@@ -227,7 +226,7 @@ export default function Showcase() {
           </div>
 
           <p className="film-foot small rv">
-            네 편 모두 원본으로 재생됩니다. 영상은 세로·정방·가로 비율로 함께 납품합니다.
+            모든 필름은 원본 화질로 재생됩니다.
           </p>
         </div>
 
@@ -283,8 +282,8 @@ export default function Showcase() {
 
           <div className="bfoot rv">
             <p className="bfoot-line">
-              <span className="only-pc">카드에 마우스를 올리면 5초 무음 프리뷰가 재생됩니다. 클릭하면 전체 영상과 기여도를 볼 수 있습니다.</span>
-              <span className="only-mo">카드의 PREVIEW를 탭하면 전체 영상과 기여도를 볼 수 있습니다.</span>
+              <span className="only-pc">마우스를 올리면 5초 프리뷰, 누르면 전체 영상과 기여도가 열립니다.</span>
+              <span className="only-mo">카드를 누르면 전체 영상과 기여도가 열립니다.</span>
             </p>
           </div>
         </div>
@@ -340,8 +339,8 @@ export default function Showcase() {
 
           <div className="bfoot rv">
             <p className="bfoot-line">
-              <span className="only-pc">카드에 마우스를 올리면 5초 무음 프리뷰가 재생됩니다. 클릭하면 전체 영상과 기여도를 볼 수 있습니다.</span>
-              <span className="only-mo">카드의 PREVIEW를 탭하면 전체 영상과 기여도를 볼 수 있습니다.</span>
+              <span className="only-pc">마우스를 올리면 5초 프리뷰, 누르면 전체 영상과 기여도가 열립니다.</span>
+              <span className="only-mo">카드를 누르면 전체 영상과 기여도가 열립니다.</span>
             </p>
           </div>
         </div>

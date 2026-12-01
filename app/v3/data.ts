@@ -36,7 +36,7 @@ export const PILLARS = [
     title: "AI 하이브리드 브랜드 필름",
     en: "AI Brand Film",
     body:
-      "기획과 스토리보드, 제품 실사 컷 정밀 합성, 성우와 사운드까지 한 팀이 담당합니다. 실사 촬영 없이도 제품의 색과 형태가 실제와 어긋나지 않도록 관리하며, 착수 후 2주 이내에 납품합니다.",
+      "기획·스토리보드, 제품 실사 컷 정밀 합성, 성우·사운드까지 한 팀이 담당합니다. 착수 후 2주 이내에 세 가지 비율로 납품합니다.",
     tags: ["기획·스토리보드", "정밀 합성", "사운드", "2주 이내", "3개 비율"],
   },
   {
@@ -44,7 +44,7 @@ export const PILLARS = [
     title: "인스타그램 퍼포먼스 마케팅",
     en: "Instagram Performance",
     body:
-      "계정 진단과 초기 세팅에서 시작해 캐러셀 제작, 광고 집행, 소재 A/B 테스트, CTR·ROAS 최적화, 월간 성과 리포트까지 이어서 운영합니다. 영상에서 확정한 도입 3초 구성을 광고 소재 버전별로 나누어 집행합니다.",
+      "계정 진단과 초기 세팅, 캐러셀 제작, 광고 집행, 소재 A/B 테스트, 월간 성과 리포트까지 이어서 운영합니다.",
     tags: ["진단·세팅", "캐러셀 제작", "광고 집행", "A/B 테스트", "CTR·ROAS"],
   },
   {
@@ -52,7 +52,7 @@ export const PILLARS = [
     title: "팝업 · 전시 · 브랜드 경험",
     en: "Pop-up & Exhibition",
     body:
-      "스타필드, 코코하, 농심, 서울 스트로베리 페스타 등 오프라인 현장에서 축적한 기획·운영 역량을 바탕으로, 공간 설계부터 현장 운영과 사후 집계까지 담당합니다.",
+      "스타필드, 코코하, 농심, 서울 스트로베리 페스타 등 오프라인 현장에서 쌓은 기획·운영 역량으로 공간 설계부터 사후 집계까지 맡습니다.",
     tags: ["팝업스토어", "전시·박람회", "프로모션", "현장 운영"],
   },
   {
@@ -60,7 +60,7 @@ export const PILLARS = [
     title: "전 산업 분야 대응",
     en: "Any Industry",
     body:
-      "F&B와 장비를 비롯해 뷰티, 리빙, 펫, 가전, 라이프스타일까지 대응합니다. 제품 실사 컷이 있으면 동일한 정밀 합성 기준이 적용됩니다.",
+      "F&B와 장비를 비롯해 뷰티, 리빙, 펫, 가전까지 대응합니다. 제품 실사 컷이 있으면 같은 합성 기준을 적용합니다.",
     tags: ["F&B", "뷰티", "리빙", "펫", "가전", "라이프스타일"],
   },
 ];
@@ -259,21 +259,23 @@ export const PF_HISTORY: PortfolioRow[] = [
   { year: "2023.10", client: "마법의딸기", project: "체험형 전시", role: "기획·운영" },
 ];
 
-export const PARTNERS = [
-  { name: "스타필드", logo: "starfield-logo.png" },
-  { name: "코코하", logo: "kokohaa-logo.png" },
-  { name: "농심", logo: "nongshim-logo.png" },
-  { name: "길스토리", logo: "gilstory-logo.png" },
-  { name: "이지푸드글로벌", logo: "easyfood-global-logo.png" },
-  { name: "셀롱디저트", logo: "selong-dessert-logo.png" },
-  { name: "서울딸기축제", logo: "seoul-strawberry-festa-logo.png" },
-  { name: "나따오비까", logo: "nattaobica-logo.png" },
-  { name: "매직스트로베리", logo: "magic-strawberry-logo.png" },
-  { name: "에이빙뉴스네트워크", logo: "aving-news-network-logo.png" },
-  { name: "유림", logo: "yuarim-logo.png" },
-  { name: "한국산업미래연구원", logo: "kimr-logo.png" },
-  { name: "올리젠", logo: "alregen-logo.png" },
-  { name: "델리텐더", logo: "delitender-logo.png" },
+export type Partner = { name: string; logo: string; h: number };
+
+export const PARTNERS: Partner[] = [
+  { name: "스타필드", logo: "starfield-logo.png", h: 52 },
+  { name: "코코하", logo: "kokohaa-logo.png", h: 22 },
+  { name: "농심", logo: "nongshim-logo.png", h: 32 },
+  { name: "길스토리", logo: "gilstory-logo.png", h: 26 },
+  { name: "이지푸드글로벌", logo: "easyfood-global-logo.png", h: 44 },
+  { name: "셀롱디저트", logo: "selong-dessert-logo.png", h: 48 },
+  { name: "서울딸기축제", logo: "seoul-strawberry-festa-logo.png", h: 44 },
+  { name: "나따오비까", logo: "nattaobica-logo.png", h: 44 },
+  { name: "매직스트로베리", logo: "magic-strawberry-logo.png", h: 44 },
+  { name: "에이빙뉴스네트워크", logo: "aving-news-network-logo.png", h: 26 },
+  { name: "유림", logo: "yuarim-logo.png", h: 28 },
+  { name: "한국산업미래연구원", logo: "kimr-logo.png", h: 22 },
+  { name: "올리젠", logo: "alregen-logo.png", h: 28 },
+  { name: "델리텐더", logo: "delitender-logo.png", h: 32 },
 ];
 
 export const STEPS = [

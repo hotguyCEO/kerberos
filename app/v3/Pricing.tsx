@@ -10,8 +10,8 @@ export default function Pricing() {
         <div className="sec-head">
           <h2 className="h2 rv d1">서비스 패키지 &amp; 진행 범위</h2>
           <p className="lead rv d2">
-            영상 제작과 퍼포먼스 마케팅은 별도 계약으로 운영됩니다. 프로젝트 규모와 목표에 맞춰 상세
-            제안서와 맞춤 견적을 안내해 드립니다.
+            영상 제작과 퍼포먼스 마케팅은 별도 계약입니다. 단가는 공개하지 않고, 규모와 목표에 맞춰
+            상세 제안서와 견적을 안내합니다.
           </p>
         </div>
 
@@ -48,7 +48,7 @@ export default function Pricing() {
               <li>제품 실사 컷 기준 정밀 합성으로 색과 형태를 관리</li>
             </ul>
             <div className="foot">
-              프로젝트 범위와 일정을 확정한 뒤 상세 견적을 안내드립니다. 금액은 VAT 별도 기준입니다.
+              프로젝트 범위와 일정을 확정한 뒤 상세 견적을 안내합니다. 금액은 VAT 별도 기준입니다.
             </div>
           </article>
 
@@ -77,35 +77,25 @@ export default function Pricing() {
               <li>월간 성과 리포트</li>
             </ul>
             <div className="foot">
-              영상 제작은 이 계약에 포함되지 않는 별도 영역입니다. 두 계약을 함께 진행하실 수 있지만
-              견적은 각각 안내드립니다. 금액은 VAT 별도 기준입니다.
+              영상 제작은 이 계약에 포함되지 않습니다.
             </div>
           </article>
         </div>
 
         <div className="price-cta rv">
           <p>
-            규모와 목표에 맞춘 패키지 구성과 일정, 견적을 제안서로 정리해 드립니다.
+            규모와 목표에 맞춘 패키지 구성과 일정, 견적을 제안서로 정리해 드립니다. 금액은 VAT 별도
+            기준입니다.
           </p>
-          <a className="btn btn-primary" href="#contact">
-            맞춤 견적 · 제안서 문의하기 <span className="ar">→</span>
-          </a>
-        </div>
-
-        <p className="price-note rv">
-          <span className="mk">※</span>
-          <span>
-            <b>영상과 퍼포먼스는 별개 영역입니다.</b> 두 영역을 함께 진행하실 수 있지만 견적은 각각
-            안내드립니다. 문의는{" "}
-            <a
-              href={`mailto:${SITE.email}`}
-              style={{ color: "#fff", borderBottom: "1px solid rgba(255,255,255,.35)" }}
-            >
+          <div className="acts">
+            <a className="mail" href={`mailto:${SITE.email}`}>
               {SITE.email}
             </a>
-            {"으로"} 받습니다.
-          </span>
-        </p>
+            <a className="btn btn-primary" href="#contact">
+              견적 · 제안서 문의 <span className="ar">→</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

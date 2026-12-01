@@ -22,7 +22,7 @@ export default function Hero() {
         <div className="hero-in">
           <p className="eyebrow">
             <span className="dot" />
-            CHALLENGE EVERYTHING <span style={{ opacity: 0.4 }}>/</span> 브랜드 프로덕션 &amp; 마케팅
+            CHALLENGE EVERYTHING <span style={{ opacity: 0.4 }}>/</span> 올인원 솔루션 마케팅
           </p>
           <h1 className="h1">
             브랜드의 제품력을

@@ -428,7 +428,7 @@ body.nav-open .hd.over-hero .btn-dark{background:var(--ink);color:#fff;border-co
 .partners-head p{font-family:var(--font-label);font-size:10.5px;font-weight:500;letter-spacing:.07em;color:var(--t-light-3);}
 .pgrid2{display:grid;grid-template-columns:repeat(7,1fr);column-gap:20px;row-gap:26px;background:none;border:0;margin-top:34px;}
 .pgrid2 .tile{background:none;height:64px;display:flex;align-items:center;justify-content:center;padding:0;}
-.pgrid2 .tile img{max-height:34px;max-width:92%;width:auto;object-fit:contain;filter:grayscale(1);opacity:.72;transition:opacity .3s var(--ease),transform .3s var(--ease),filter .3s var(--ease);}
+.pgrid2 .tile img{max-height:34px;max-width:92%;width:auto;object-fit:contain;filter:grayscale(0);opacity:1;transition:opacity .3s var(--ease),transform .3s var(--ease),filter .3s var(--ease);}
 .pgrid2 .tile:hover img{opacity:1;filter:grayscale(0);transform:translateY(-2px);}
 
 /* ---------- pricing ---------- */

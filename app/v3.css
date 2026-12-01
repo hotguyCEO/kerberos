@@ -258,8 +258,61 @@ body.nav-open .hd.over-hero .btn-dark{background:var(--ink);color:#fff;border-co
 }
 .hero-facts dd{margin-top:9px;font-size:14px;font-weight:400;letter-spacing:-.01em;color:#ececef;}
 
-/* ---------- pillars ---------- */
-.pillars{padding:var(--sec) 0 var(--sec);}
+/* ---------- pillars (01 사업영역 · 산업·프로덕션 루프 영상 배경) ---------- */
+.pillars{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:var(--sec) 0 var(--sec);
+  background:#0a0a0a;color:var(--t-dark);
+}
+/* 영상은 섹션 안쪽에만 깔고, 위아래 가장자리에서 #0a0a0a로 녹여 히어로·02 섹션과 이어 붙입니다 */
+.pillars-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#0a0a0a;}
+.pillars-bg .sec-bg{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 50%;
+  filter:saturate(.96) contrast(1.02);
+}
+/* 스크림 82~92% + 상·하단 페이드 (본문 대비 WCAG AA 이상) */
+.pillars-bg .pillars-scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,#0a0a0a 0,rgba(10,10,10,.72) 4%,rgba(10,10,10,0) 11%,rgba(10,10,10,0) 90%,rgba(10,10,10,.9) 97%,#0a0a0a 100%),
+    linear-gradient(180deg,rgba(10,10,10,.82) 0%,rgba(10,10,10,.87) 40%,rgba(10,10,10,.90) 72%,rgba(10,10,10,.92) 100%);
+}
+/* 모바일은 영상 없이 포스터만 크게 확대되므로 스크림을 한 단계 더 진하게 */
+@media (max-width:768px){
+  .pillars-bg .pillars-scrim{
+    background:
+      linear-gradient(180deg,#0a0a0a 0,rgba(10,10,10,.7) 4%,rgba(10,10,10,0) 11%,rgba(10,10,10,0) 84%,rgba(10,10,10,.9) 95%,#0a0a0a 100%),
+      linear-gradient(180deg,rgba(10,10,10,.87) 0%,rgba(10,10,10,.90) 50%,rgba(10,10,10,.93) 100%);
+  }
+}
+/* 모바일은 11MB 영상을 받지 않으므로 포스터를 16:9 시네마틱 밴드로 상단에만 깔고,
+   텍스트는 그 아래 검정 면에서 읽힙니다 (확대 크롭으로 흐려지는 것을 막음) */
+@media (max-width:768px){
+  .pillars{padding:calc(56.25vw + 46px) 0 var(--sec);}
+  .pillars-bg .sec-bg{
+    top:0;left:0;right:0;bottom:auto;width:100%;height:auto;
+    aspect-ratio:16/9;object-position:center 52%;
+  }
+  .pillars-bg .pillars-scrim{
+    background:linear-gradient(180deg,
+      rgba(10,10,10,.44) 0,
+      rgba(10,10,10,.52) calc(56.25vw * .48),
+      rgba(10,10,10,.84) calc(56.25vw * .88),
+      #0a0a0a calc(56.25vw + 6px),
+      #0a0a0a 100%);
+  }
+}
+.pillars .wrap{position:relative;z-index:2;}
+.pillars .label{color:#9a9aa2;border-top-color:var(--line-d);}
+.pillars .h2{color:var(--t-dark);}
+.pillars .lead{color:var(--t-dark-2);}
+.pillars .pcell{border-top-color:var(--line-d);}
+.pillars .pcell .num,.pillars .pcell .en{color:#9a9aa2;}
+.pillars .pcell h3{color:var(--t-dark);}
+.pillars .pcell p{color:var(--t-dark-2);}
+.pillars .pcell .tags{color:#9a9aa2;}
+.pillars .pcell .tags span:not(:last-child)::after{color:#4f4f57;}
 .pgrid{
   display:grid;grid-template-columns:1fr 1fr;column-gap:72px;row-gap:0;
   margin-top:66px;

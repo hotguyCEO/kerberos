@@ -260,6 +260,65 @@
     }
   });
 
+  /* ---------- 01 사업영역 산업 루프 배경 영상 ----------
+     데스크톱(≥769px)에서만, 섹션이 화면에 가까워질 때 11MB 영상을 내려받습니다.
+     모바일 · 동작 줄이기 · 데이터 절약 모드에서는 소스를 붙이지 않아 포스터가 배경이 됩니다. */
+  var pillars = doc.getElementById("business");
+  var bgVideo = pillars ? pillars.querySelector(".sec-bg[data-bg-src]") : null;
+  if (bgVideo) {
+    var mqNarrow = window.matchMedia ? window.matchMedia("(max-width: 768px)") : null;
+    var mqCalm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var conn = navigator.connection || {};
+    var bgLoaded = false;
+    var bgInView = false;
+
+    var bgAllowed = function () {
+      return !(mqNarrow && mqNarrow.matches) && !(mqCalm && mqCalm.matches) && !conn.saveData;
+    };
+    var bgUnload = function () {
+      try { bgVideo.pause(); } catch (e) {}
+      if (bgVideo.getAttribute("src")) {
+        bgVideo.removeAttribute("src");
+        try { bgVideo.load(); } catch (e) {}
+      }
+      bgLoaded = false;
+    };
+    var bgSync = function () {
+      if (!bgAllowed()) { bgUnload(); return; }
+      if (!bgInView) {
+        try { if (!bgVideo.paused) bgVideo.pause(); } catch (e) {}
+        return;
+      }
+      if (!bgLoaded) {
+        bgLoaded = true;
+        bgVideo.setAttribute("src", bgVideo.getAttribute("data-bg-src"));
+        try { bgVideo.load(); } catch (e) {}
+      }
+      var pr = bgVideo.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    };
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        function (entries) { bgInView = entries[0].isIntersecting; bgSync(); },
+        { rootMargin: "240px 0px" }
+      ).observe(pillars);
+    } else {
+      bgInView = true;
+      bgSync();
+    }
+    [mqNarrow, mqCalm].forEach(function (mq) {
+      if (!mq) return;
+      if (mq.addEventListener) mq.addEventListener("change", bgSync);
+      else if (mq.addListener) mq.addListener(bgSync);
+    });
+    window.addEventListener("resize", bgSync, { passive: true });
+    doc.addEventListener("visibilitychange", function () {
+      if (doc.hidden) { try { bgVideo.pause(); } catch (e) {} }
+      else bgSync();
+    });
+  }
+
   /* ---------- policy ---------- */
   [].slice.call(doc.querySelectorAll('[data-policy="open"]')).forEach(function (b) {
     b.addEventListener("click", function (e) {

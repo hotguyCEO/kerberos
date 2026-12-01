@@ -1,8 +1,25 @@
-import { PILLARS } from "./data";
+import { PILLARS, asset } from "./data";
 
 export default function Pillars() {
   return (
-    <section className="pillars" id="business">
+    <section className="pillars with-bg" id="business">
+      {/* 산업·프로덕션 시네마틱 루프 — 데스크톱에서만 지연 로드(v3.js).
+          소스가 붙지 않은 동안·모바일·동작 줄이기 환경에서는 포스터가 그대로 배경이 됩니다. */}
+      <div className="pillars-bg" aria-hidden="true">
+        <video
+          className="sec-bg"
+          poster={asset("images/industrial-bg-poster.jpg")}
+          data-bg-src={asset("video/industrial-bg.mp4")}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          tabIndex={-1}
+        />
+        <span className="pillars-scrim" />
+      </div>
+
       <div className="wrap">
         <p className="label rv">
           <span className="n">01</span> Business areas · Signature service

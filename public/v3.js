@@ -323,7 +323,7 @@
     var target = doc.querySelector(href);
     if (!target) return;
     e.preventDefault();
-    var top = target.getBoundingClientRect().top + window.pageYOffset - 66;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 66) - 2;
     window.scrollTo({ top: top, behavior: "smooth" });
     if (history.replaceState) history.replaceState(null, "", href);
     setNav(false);

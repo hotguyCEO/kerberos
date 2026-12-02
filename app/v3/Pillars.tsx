@@ -3,21 +3,25 @@ import { PILLARS, asset } from "./data";
 export default function Pillars() {
   return (
     <section className="pillars with-bg" id="business">
-      {/* 산업·프로덕션 시네마틱 루프 — 데스크톱에서만 지연 로드(v3.js).
-          소스가 붙지 않은 동안·모바일·동작 줄이기 환경에서는 포스터가 그대로 배경이 됩니다. */}
+      {/* 산업·프로덕션 시네마틱 루프 — 섹션 근처에서 지연 로드(v3.js).
+          모바일은 경량판(960×540)을 뷰포트 높이 sticky 로 깔고, 동작 줄이기·데이터 절약에서는
+          소스를 붙이지 않아 포스터가 그대로 배경이 됩니다. */}
       <div className="pillars-bg" aria-hidden="true">
-        <video
-          className="sec-bg"
-          poster={asset("images/industrial-bg-poster.jpg")}
-          data-bg-src={asset("video/industrial-bg.mp4")}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          tabIndex={-1}
-        />
-        <span className="pillars-scrim" />
+        <div className="pillars-bg-inner">
+          <video
+            className="sec-bg"
+            poster={asset("images/industrial-bg-poster.jpg")}
+            data-bg-src={asset("video/industrial-bg.mp4")}
+            data-bg-src-mobile={asset("video/industrial-bg-mobile.mp4")}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            tabIndex={-1}
+          />
+          <span className="pillars-scrim" />
+        </div>
       </div>
 
       <div className="wrap">

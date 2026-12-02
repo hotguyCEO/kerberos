@@ -261,19 +261,27 @@
   });
 
   /* ---------- 01 사업영역 산업 루프 배경 영상 ----------
-     데스크톱(≥769px)에서만, 섹션이 화면에 가까워질 때 11MB 영상을 내려받습니다.
-     모바일 · 동작 줄이기 · 데이터 절약 모드에서는 소스를 붙이지 않아 포스터가 배경이 됩니다. */
+     섹션이 화면에 가까워질 때 내려받습니다. 데스크톱은 1920×1080 원본, 모바일은 960×540
+     경량판을 뷰포트 크기에 맞춘 sticky 배경으로 재생합니다.
+     동작 줄이기 · 데이터 절약 모드에서는 소스를 붙이지 않아 포스터가 배경이 됩니다. */
   var pillars = doc.getElementById("business");
   var bgVideo = pillars ? pillars.querySelector(".sec-bg[data-bg-src]") : null;
   if (bgVideo) {
     var mqNarrow = window.matchMedia ? window.matchMedia("(max-width: 768px)") : null;
     var mqCalm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
     var conn = navigator.connection || {};
-    var bgLoaded = false;
+    var bgCurrent = "";
     var bgInView = false;
 
+    var bgSrcFor = function () {
+      var narrow = mqNarrow && mqNarrow.matches;
+      var src = narrow
+        ? bgVideo.getAttribute("data-bg-src-mobile")
+        : bgVideo.getAttribute("data-bg-src");
+      return src || bgVideo.getAttribute("data-bg-src") || "";
+    };
     var bgAllowed = function () {
-      return !(mqNarrow && mqNarrow.matches) && !(mqCalm && mqCalm.matches) && !conn.saveData;
+      return !(mqCalm && mqCalm.matches) && !conn.saveData;
     };
     var bgUnload = function () {
       try { bgVideo.pause(); } catch (e) {}
@@ -281,19 +289,25 @@
         bgVideo.removeAttribute("src");
         try { bgVideo.load(); } catch (e) {}
       }
-      bgLoaded = false;
+      bgCurrent = "";
     };
     var bgSync = function () {
       if (!bgAllowed()) { bgUnload(); return; }
+      var want = bgSrcFor();
+      if (!want) { bgUnload(); return; }
+      if (bgCurrent !== want) {
+        bgUnload();
+        if (!bgInView) return;
+        bgCurrent = want;
+        bgVideo.preload = "auto";
+        bgVideo.setAttribute("src", want);
+        try { bgVideo.load(); } catch (e) {}
+      }
       if (!bgInView) {
         try { if (!bgVideo.paused) bgVideo.pause(); } catch (e) {}
         return;
       }
-      if (!bgLoaded) {
-        bgLoaded = true;
-        bgVideo.setAttribute("src", bgVideo.getAttribute("data-bg-src"));
-        try { bgVideo.load(); } catch (e) {}
-      }
+      bgVideo.muted = true;
       var pr = bgVideo.play();
       if (pr && pr.catch) pr.catch(function () {});
     };

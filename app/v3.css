@@ -50,7 +50,10 @@ body{
   line-height:1.72;
   letter-spacing:-.011em;
   word-break:keep-all;
+  /* clip은 스크롤 컨테이너를 만들지 않아 모바일 01 섹션의 position:sticky 배경이 동작합니다.
+     (hidden은 body를 스크롤 컨테이너로 만들어 sticky를 깨뜨림) — 미지원 브라우저는 hidden 폴백 */
   overflow-x:hidden;
+  overflow-x:clip;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
 }
@@ -260,12 +263,13 @@ body.nav-open .hd.over-hero .btn-dark{background:var(--ink);color:#fff;border-co
 
 /* ---------- pillars (01 사업영역 · 산업·프로덕션 루프 영상 배경) ---------- */
 .pillars{
-  position:relative;isolation:isolate;overflow:hidden;
+  position:relative;isolation:isolate;overflow:clip;
   padding:var(--sec) 0 var(--sec);
   background:#0a0a0a;color:var(--t-dark);
 }
 /* 영상은 섹션 안쪽에만 깔고, 위아래 가장자리에서 #0a0a0a로 녹여 히어로·02 섹션과 이어 붙입니다 */
 .pillars-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#0a0a0a;}
+.pillars-bg-inner{position:absolute;inset:0;}
 .pillars-bg .sec-bg{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:center 50%;
@@ -278,29 +282,27 @@ body.nav-open .hd.over-hero .btn-dark{background:var(--ink);color:#fff;border-co
     linear-gradient(180deg,#0a0a0a 0,rgba(10,10,10,.72) 4%,rgba(10,10,10,0) 11%,rgba(10,10,10,0) 90%,rgba(10,10,10,.9) 97%,#0a0a0a 100%),
     linear-gradient(180deg,rgba(10,10,10,.82) 0%,rgba(10,10,10,.87) 40%,rgba(10,10,10,.90) 72%,rgba(10,10,10,.92) 100%);
 }
-/* 모바일은 영상 없이 포스터만 크게 확대되므로 스크림을 한 단계 더 진하게 */
+/* 모바일: 화면 크기에 맞춘 sticky 풀배경 — 세로로 긴 섹션 전체에 16:9 영상을 늘려
+   6배 크롭·화질 저하가 생기지 않도록, 뷰포트 높이(100svh)로 고정한 래퍼가 스크롤 내내
+   텍스트 뒤에 깔립니다. (부모 .pillars는 overflow:clip — hidden은 sticky를 깨뜨림) */
 @media (max-width:768px){
+  .pillars{padding:var(--sec) 0 var(--sec);}
+  .pillars-bg{overflow:visible;pointer-events:none;}
+  .pillars-bg-inner{
+    position:sticky;top:0;
+    height:100vh;height:100svh;
+    width:100%;overflow:hidden;
+  }
+  .pillars-bg .sec-bg{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;object-position:center 50%;
+  }
+  /* 스크림 84~88% — 카메라·제조라인·제품 컷이 은은하게 보이면서 본문 대비 AA 확보 */
   .pillars-bg .pillars-scrim{
     background:
-      linear-gradient(180deg,#0a0a0a 0,rgba(10,10,10,.7) 4%,rgba(10,10,10,0) 11%,rgba(10,10,10,0) 84%,rgba(10,10,10,.9) 95%,#0a0a0a 100%),
-      linear-gradient(180deg,rgba(10,10,10,.87) 0%,rgba(10,10,10,.90) 50%,rgba(10,10,10,.93) 100%);
-  }
-}
-/* 모바일은 11MB 영상을 받지 않으므로 포스터를 16:9 시네마틱 밴드로 상단에만 깔고,
-   텍스트는 그 아래 검정 면에서 읽힙니다 (확대 크롭으로 흐려지는 것을 막음) */
-@media (max-width:768px){
-  .pillars{padding:calc(56.25vw + 46px) 0 var(--sec);}
-  .pillars-bg .sec-bg{
-    top:0;left:0;right:0;bottom:auto;width:100%;height:auto;
-    aspect-ratio:16/9;object-position:center 52%;
-  }
-  .pillars-bg .pillars-scrim{
-    background:linear-gradient(180deg,
-      rgba(10,10,10,.44) 0,
-      rgba(10,10,10,.52) calc(56.25vw * .48),
-      rgba(10,10,10,.84) calc(56.25vw * .88),
-      #0a0a0a calc(56.25vw + 6px),
-      #0a0a0a 100%);
+      linear-gradient(180deg,#0a0a0a 0,rgba(10,10,10,.60) 3%,rgba(10,10,10,0) 10%,rgba(10,10,10,0) 92%,rgba(10,10,10,.66) 97.5%,#0a0a0a 100%),
+      linear-gradient(180deg,rgba(10,10,10,.84) 0%,rgba(10,10,10,.86) 46%,rgba(10,10,10,.88) 100%);
   }
 }
 .pillars .wrap{position:relative;z-index:2;}

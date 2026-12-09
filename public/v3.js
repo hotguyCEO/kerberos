@@ -443,6 +443,8 @@
   function heroPaint() {
     heroRaf = 0;
     if (!stage || !heroEl2) return;
+    /* 모바일·동작 줄이기에서는 이 값이 쓰이지 않으므로 계산도 하지 않습니다. */
+    if (!wideOn() || calmOn()) return;
     /* sticky 히어로는 화면에 고정되어 rect.top 이 0에 머물기 때문에,
        진행값은 스크롤되는 스테이지의 위쪽 좌표로 계산합니다. */
     var p = -stage.getBoundingClientRect().top / (heroPin > 0 ? heroPin : Math.max(1, window.innerHeight * 0.85));

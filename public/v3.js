@@ -416,25 +416,42 @@
   function fineOn() { return !!(mqFine && mqFine.matches); }
 
   /* ---------- ① 히어로: 스크롤 진행값 ----------
-     데스크톱은 .hero-stage 높이를 (히어로 높이 + 핀 거리)로 잡아 sticky 로 고정하고,
-     모바일(≤900px)은 핀 없이 스크롤한 거리만으로 진행값을 냅니다 — 레이아웃을 건드리지 않습니다.
-     두 경우 모두 `--hp`(0~1) 하나가 기울기·축소·명암을 함께 움직입니다. */
+     .hero-stage 높이를 (히어로 높이 + 핀 거리)로 잡아 sticky 로 고정하고, 그 사이
+     스크롤 거리로 진행값을 냅니다. 핀 거리는 데스크톱 46vh(최대 460px),
+     모바일 30vh(최대 260px) — 모바일은 한 화면짜리 히어로라 길게 잡으면 답답합니다.
+     핀이 걸리지 않는 경우(히어로가 화면보다 큰 낮은 창 등)에는 스크롤한 거리로 진행값을 냅니다.
+     `--hp`(0~1) 하나가 기울기·축소·명암·시차를 함께 움직입니다. */
   var stage = doc.querySelector(".hero-stage");
   var heroEl2 = stage ? stage.querySelector(".hero") : null;
   var heroTopEl = stage ? stage.querySelector(".hero-top") : null;
   var heroPin = 0;
-  var heroSpan = 1; /* 모바일: --hp 가 1이 되는 스크롤 거리 */
+  var heroSpan = 1; /* 핀 없이 스크롤 거리로 낼 때 --hp 가 1이 되는 거리 */
   var hp = -1;
+  /* 주소창이 접히기 전·후 어느 쪽이든 판단이 흔들리지 않도록, 핀을 걸 수 있는지는
+     "주소창이 숨겨진 큰 화면 높이"(100lvh)로 봅니다 — 로드 시점과 스크롤 중 판단이 달라지지 않습니다. */
+  var lvhEl = null;
+  function largeVh() {
+    if (!lvhEl && doc.body) {
+      lvhEl = doc.createElement("div");
+      lvhEl.setAttribute("aria-hidden", "true");
+      lvhEl.style.cssText = "position:fixed;top:0;left:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none;z-index:-1";
+      doc.body.appendChild(lvhEl);
+    }
+    return (lvhEl && lvhEl.offsetHeight) || window.innerHeight;
+  }
   function heroLayout() {
     if (!stage || !heroEl2) return;
     stage.style.height = "auto";
     var h = heroEl2.offsetHeight;
     var vh = window.innerHeight;
-    heroSpan = Math.max(160, Math.round(Math.min(h, vh) * 0.7));
+    var fit = (wideOn() ? vh : Math.max(vh, largeVh())) + (wideOn() ? 2 : 48);
+    heroSpan = Math.max(160, Math.round(Math.min(h, vh) * 0.4));
     /* 히어로가 화면보다 크면(낮은 노트북 창 등) 고정하지 않습니다 —
-       하단 정보가 가려지지 않도록, 이때는 스크롤에 따른 기울기만 남깁니다. */
-    if (wideOn() && !calmOn() && h <= vh + 2) {
-      heroPin = Math.round(Math.min(vh * 0.46, 460));
+       하단 정보가 가려지지 않도록, 이때는 스크롤에 따른 기울기만 남깁니다.
+       모바일은 아래쪽 여백(48px)까지는 핀을 걸어도 정보가 가려지지 않습니다. */
+    if (!calmOn() && h <= fit) {
+      heroPin = wideOn() ? Math.round(Math.min(vh * 0.46, 460))
+                         : Math.round(Math.min(vh * 0.30, 260));
       stage.style.height = h + heroPin + "px";
       doc.documentElement.style.setProperty("--pin", heroPin + "px");
     } else {
@@ -451,12 +468,12 @@
     if (!stage || !heroEl2) return;
     if (calmOn()) { if (heroTopEl) heroTopEl.classList.remove("is-hp"); return; }
     var p;
-    if (wideOn()) {
+    if (heroPin > 0) {
       /* sticky 히어로는 화면에 고정되어 rect.top 이 0에 머물기 때문에,
          진행값은 스크롤되는 스테이지의 위쪽 좌표로 계산합니다. */
-      p = -stage.getBoundingClientRect().top / (heroPin > 0 ? heroPin : Math.max(1, window.innerHeight * 0.85));
+      p = -stage.getBoundingClientRect().top / heroPin;
     } else {
-      /* 모바일: 핀 없이 — 히어로 높이의 70%를 스크롤하면 1 */
+      /* 핀이 걸리지 않을 때: 히어로 높이의 40%를 스크롤하면 1 */
       p = (window.scrollY || window.pageYOffset || 0) / heroSpan;
     }
     p = Math.max(0, Math.min(1, p));

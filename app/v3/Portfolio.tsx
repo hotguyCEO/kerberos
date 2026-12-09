@@ -1,4 +1,4 @@
-import { PF_FEATURED, PF_HISTORY, PARTNERS, asset } from "./data";
+import { PF_FEATURED, PF_FILM, PF_HISTORY, PARTNERS, asset } from "./data";
 import ShootArchive from "./ShootArchive";
 
 export default function Portfolio() {
@@ -65,6 +65,58 @@ export default function Portfolio() {
               <a className="pf-link" href="#contact">
                 프로젝트 문의 <span>→</span>
               </a>
+            </div>
+          </div>
+        </div>
+
+        {/* 제품 필름 — 02 브랜드 필름의 카드·모달을 그대로 씁니다.
+            카드는 데스크톱에서 5초 무음 프리뷰, 누르면 모달에서 소리와 함께 전체가 재생됩니다. */}
+        <div className="pf-film">
+          <div className="pf-film-head rv">
+            <h3>제품 필름</h3>
+            <p>1편</p>
+          </div>
+          <div className="pf-film-body">
+            <button
+              className="bcard bcard-wide pf-film-card rv"
+              type="button"
+              data-src={asset(PF_FILM.full)}
+              data-title={PF_FILM.title}
+              data-meta={PF_FILM.meta}
+              data-bar="제품 필름"
+              data-orient="wide"
+              aria-label={`${PF_FILM.title} 영상 보기`}
+            >
+              <span className="bcard-media">
+                <img
+                  src={asset(PF_FILM.poster)}
+                  alt="나따오비까 커스터드 타르트 제품 필름 스틸컷"
+                  width={1200}
+                  height={675}
+                  loading="lazy"
+                />
+                <video
+                  className="bcard-video"
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  data-preview={asset(PF_FILM.preview)}
+                  aria-hidden="true"
+                />
+                <span className="bcard-shade" aria-hidden="true" />
+                <span className="bcard-cat">제품 필름</span>
+                <span className="bcard-play" aria-hidden="true">
+                  <i />
+                  재생
+                </span>
+              </span>
+            </button>
+            <div className="pf-film-note rv d1">
+              <h3 className="pf-film-title">{PF_FILM.title}</h3>
+              <p className="pf-film-meta">{PF_FILM.meta}</p>
+              <p className="pf-film-lead">{PF_FILM.lead}</p>
+              <p className="pf-film-hint">카드를 누르면 소리와 함께 재생됩니다.</p>
             </div>
           </div>
         </div>

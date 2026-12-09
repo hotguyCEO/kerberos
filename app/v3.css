@@ -482,6 +482,23 @@ body.nav-open .hd.over-hero .btn-dark{background:var(--ink);color:#fff;border-co
 .pf-link{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px;}
 .pf-link span{font-weight:400;transition:transform .25s var(--ease);}
 .pf-link:hover span{transform:translateX(4px);}
+
+/* ---------- 05 제품 필름 (나따오비까, 2026.12) ----------
+   프로젝트 이력 아래에 놓는 16:9 한 편. 카드·모달은 02 브랜드 필름의 .bcard 패턴을
+   그대로 쓰고(호버 5초 무음 프리뷰 → 클릭 시 모달 전체 재생), 흰 섹션에 맞게
+   글자색만 이 섹션 기준으로 덮어씁니다. */
+.pf-film{margin-top:76px;border-top:1px solid var(--ink);}
+.pf-film-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0 13px;border-bottom:1px solid var(--line-l);}
+.pf-film-head h3{font-size:15px;font-weight:600;letter-spacing:-.02em;}
+.pf-film-head p{font-family:var(--font-label);font-size:10.5px;font-weight:500;letter-spacing:.07em;color:var(--t-light-3);}
+.pf-film-body{display:grid;grid-template-columns:minmax(0,7.1fr) minmax(0,4fr);gap:56px;align-items:start;margin-top:30px;}
+.pf-film-card{width:100%;}
+.pf-film-card .bcard-media{background:#101012;}
+.pf-film-note{padding-top:2px;}
+.pf-film-title{font-size:22px;font-weight:600;letter-spacing:-.026em;line-height:1.35;color:var(--ink);}
+.pf-film-meta{margin-top:9px;font-size:13.5px;font-weight:400;letter-spacing:-.004em;color:var(--t-light-2);}
+.pf-film-lead{margin-top:18px;font-size:15px;line-height:1.76;color:#55555c;max-width:38ch;}
+.pf-film-hint{margin-top:30px;padding-top:14px;border-top:1px solid var(--line-l);font-size:12.5px;line-height:1.6;color:var(--t-light-3);}
 .partners{margin-top:96px;padding-top:22px;border-top:1px solid var(--line-l);}
 .partners-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;}
 .partners-head h3{font-size:15px;font-weight:600;letter-spacing:-.02em;}
@@ -647,6 +664,7 @@ body.modal-open{overflow:hidden;}
   .contact-grid{grid-template-columns:1fr;gap:44px;}
   .price-grid{grid-template-columns:1fr;}
   .pf-wrap{grid-template-columns:minmax(0,4.6fr) minmax(0,5.4fr);gap:36px;}
+  .pf-film-body{grid-template-columns:minmax(0,6.6fr) minmax(0,3.8fr);gap:36px;}
   .pgrid2{grid-template-columns:repeat(4,1fr);}
   /* 14개사 = 4×3 + 2 → 마지막 두 칸을 2칸씩 확장해 빈 칸이 생기지 않게 */
   .pgrid2 .tile:nth-last-child(1),
@@ -667,6 +685,10 @@ body.modal-open{overflow:hidden;}
   .pcell .tags{padding-top:20px;}
   .films{grid-template-columns:1fr 1fr;gap:16px;}
   .pf-wrap{grid-template-columns:1fr;gap:40px;margin-top:40px;}
+  .pf-film{margin-top:64px;}
+  .pf-film-body{grid-template-columns:1fr;gap:24px;margin-top:22px;}
+  .pf-film-lead{max-width:56ch;}
+  .pf-film-hint{margin-top:20px;}
   .steps{grid-template-columns:1fr 1fr;column-gap:32px;row-gap:40px;}
   .step{min-height:0;}
   .spec{grid-template-columns:1fr;border-top:1px solid var(--line-l);}
@@ -722,6 +744,11 @@ body.modal-open{overflow:hidden;}
   .pf-hist-list .role{font-size:13px;}
   .pf-hist-foot{flex-direction:column;align-items:flex-start;gap:12px;}
   .pf-hist-foot p{max-width:44ch;}
+  .pf-film{margin-top:44px;}
+  .pf-film-title{font-size:20px;line-height:1.4;}
+  .pf-film-meta{font-size:12.5px;margin-top:7px;}
+  .pf-film-lead{font-size:14px;line-height:1.72;margin-top:14px;}
+  .pf-film-hint{margin-top:16px;font-size:12px;}
   .partners{margin-top:56px;}
   .pgrid2{grid-template-columns:repeat(2,1fr);row-gap:18px;}
   .pgrid2 .tile{height:56px;padding:0;}

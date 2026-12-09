@@ -258,6 +258,20 @@ export const PF_HISTORY: PortfolioRow[] = [
   { year: "2023.10", client: "매직스트로베리", project: "체험형 전시", role: "기획·운영" },
 ];
 
+/* 05 포트폴리오 안의 제품 필름 — 나따오비까 제품 필름(2026.12).
+   원본 13.43초 1280×720 4.9MB를 720p·crf22 그대로 다시 인코딩해 1.8MB로 줄였고
+   (첫 프레임·마지막 워드마크 무손실 구간 유지), 카드 호버용으로 5초 무음 프리뷰를 따로 뒀습니다.
+   포스터는 커피와 함께 놓인 7.2초 컷을 1200×675 webp(q80)로 뽑았습니다.
+   카드 영상은 preload="metadata" — 모바일에서는 탭하기 전까지 내려받지 않습니다. */
+export const PF_FILM = {
+  title: "NATA O BICA — 제품 필름",
+  meta: "13초 · 제품 필름 · 1280×720",
+  lead: "오븐에서 나온 순간부터 식탁 위 한 컷까지, 제품 하나로 13초를 채웁니다.",
+  poster: "img/pf/nataobica-poster.webp",
+  preview: "video/product/nataobica-preview.mp4",
+  full: "video/product/nataobica-product.mp4",
+};
+
 /* 05 안의 제품 촬영 아카이브 — 2026.12 올리젠 제품 촬영에서 나온 컷 중
    제품이 온전히 보이는 스튜디오 컷만 골랐습니다(손·디테일 클로즈업 제외).
    4:5로 크롭해 640×800 webp(장당 10~24KB)로 넣었습니다. */

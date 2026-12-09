@@ -116,7 +116,10 @@ export default function Portfolio() {
               <h3 className="pf-film-title">{PF_FILM.title}</h3>
               <p className="pf-film-meta">{PF_FILM.meta}</p>
               <p className="pf-film-lead">{PF_FILM.lead}</p>
-              <p className="pf-film-hint">카드를 누르면 소리와 함께 재생됩니다.</p>
+              <p className="pf-film-hint">
+                <span className="only-pc">마우스를 올리면 5초 미리보기, 누르면 소리와 함께 전체가 재생됩니다.</span>
+                <span className="only-mo">카드를 누르면 소리와 함께 재생됩니다.</span>
+              </p>
             </div>
           </div>
         </div>

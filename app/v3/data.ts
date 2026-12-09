@@ -258,6 +258,26 @@ export const PF_HISTORY: PortfolioRow[] = [
   { year: "2023.10", client: "매직스트로베리", project: "체험형 전시", role: "기획·운영" },
 ];
 
+/* 05 안의 제품 촬영 아카이브 — 2026.12 올리젠 제품 촬영에서 나온 컷 중
+   제품이 온전히 보이는 스튜디오 컷만 골랐습니다(손·디테일 클로즈업 제외).
+   4:5로 크롭해 640×800 webp(장당 10~24KB)로 넣었습니다. */
+export type Shoot = { src: string; name: string };
+
+export const SHOOTS: Shoot[] = [
+  { src: "img/shoot/steamer-01.webp", name: "ALLION STEAMER" },
+  { src: "img/shoot/a1-white-01.webp", name: "ALLROUND A1" },
+  { src: "img/shoot/a1-black-01.webp", name: "ALLROUND A1" },
+  { src: "img/shoot/steamer-02.webp", name: "ALLION STEAMER" },
+  { src: "img/shoot/a1-white-02.webp", name: "ALLROUND A1" },
+  { src: "img/shoot/a1-black-02.webp", name: "ALLROUND A1" },
+  { src: "img/shoot/steamer-03.webp", name: "ALLION STEAMER" },
+  { src: "img/shoot/a1-white-03.webp", name: "ALLROUND A1" },
+  { src: "img/shoot/a1-black-03.webp", name: "ALLROUND A1" },
+  { src: "img/shoot/steamer-04.webp", name: "ALLION STEAMER" },
+  { src: "img/shoot/a1-white-04.webp", name: "ALLROUND A1" },
+  { src: "img/shoot/a1-black-04.webp", name: "ALLROUND A1" },
+];
+
 export type Partner = { name: string; logo: string; h: number };
 
 export const PARTNERS: Partner[] = [

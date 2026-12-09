@@ -1,4 +1,5 @@
 import { PF_FEATURED, PF_HISTORY, PARTNERS, asset } from "./data";
+import ShootArchive from "./ShootArchive";
 
 export default function Portfolio() {
   return (
@@ -67,7 +68,11 @@ export default function Portfolio() {
             </div>
           </div>
         </div>
+      </div>
 
+      <ShootArchive />
+
+      <div className="wrap">
         <div className="partners">
           <div className="partners-head">
             <h3>주요 파트너사</h3>

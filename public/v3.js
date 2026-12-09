@@ -497,7 +497,7 @@
      내부 이미지는 반대 방향으로 조금 밀려 깊이를 만듭니다. 데스크톱 정밀 포인터만. */
   if (fineOn() && !calmOn()) {
     var tiltTargets = [
-      { sel: ".pf-feat", deg: 6, move: 14 },
+      { sel: ".pf-feat", deg: 6, move: 8 },
       { sel: ".feature", deg: 3.5, move: 0 },
     ];
     tiltTargets.forEach(function (t) {
@@ -506,8 +506,9 @@
           if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
           var r = el.getBoundingClientRect();
           if (!r.width || !r.height) return;
-          var nx = (e.clientX - r.left) / r.width - 0.5;
-          var ny = (e.clientY - r.top) / r.height - 0.5;
+          /* -1(왼쪽·위) ~ 1(오른쪽·아래) 로 정규화 — 가장자리에서 최대 각도 */
+          var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
           el.classList.add("is-tilting");
           el.style.setProperty("--ty", (nx * t.deg).toFixed(2) + "deg");
           el.style.setProperty("--tx", (-ny * t.deg).toFixed(2) + "deg");

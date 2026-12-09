@@ -401,4 +401,180 @@
     if (history.replaceState) history.replaceState(null, "", href);
     setNav(false);
   });
+
+  /* ============================================================
+     3D 페이지 효과 (feature/3d-effects)
+     ① 히어로 3D 전환 ② 섹션 진입 클립 리빌 ③ 카드 틸트 ④ 라운드 커서
+     ============================================================ */
+  var mqWide = window.matchMedia ? window.matchMedia("(min-width: 901px)") : null;
+  var mqFine = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+  var mqCalm2 = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function calmOn() { return !!(mqCalm2 && mqCalm2.matches); }
+  function wideOn() { return !!(mqWide && mqWide.matches); }
+  function fineOn() { return !!(mqFine && mqFine.matches); }
+
+  /* ---------- ① 히어로: 핀 거리 계산 + 스크롤 진행값 ----------
+     데스크톱에서만 .hero-stage 높이를 (히어로 높이 + 핀 거리)로 잡습니다.
+     그 사이 sticky 히어로가 고정되고, 다음 섹션(01 사업영역)이 앞을 덮죠 올라옵니다.
+     진행값 --hp(0~1)가 기울기·축소·명암을 같이 움직입니다. */
+  var stage = doc.querySelector(".hero-stage");
+  var heroEl2 = stage ? stage.querySelector(".hero") : null;
+  var heroPin = 0;
+  function heroLayout() {
+    if (!stage || !heroEl2) return;
+    stage.style.height = "auto";
+    var h = heroEl2.offsetHeight;
+    var vh = window.innerHeight;
+    /* 히어로가 화면보다 크면(낮은 노트북 창 등) 고정하지 않습니다 —
+       하단 정보가 가려지지 않도록, 이때는 스크롤에 따른 기울기만 남깁니다. */
+    if (wideOn() && !calmOn() && h <= vh + 2) {
+      heroPin = Math.round(Math.min(vh * 0.46, 460));
+      stage.style.height = h + heroPin + "px";
+      doc.documentElement.style.setProperty("--pin", heroPin + "px");
+    } else {
+      heroPin = 0;
+      stage.style.height = "";
+      stage.style.removeProperty("--hp");
+      doc.documentElement.style.setProperty("--pin", "0px");
+    }
+  }
+  var hp = -1;
+  var heroRaf = 0;
+  function heroPaint() {
+    heroRaf = 0;
+    if (!stage || !heroEl2) return;
+    /* sticky 히어로는 화면에 고정되어 rect.top 이 0에 머물기 때문에,
+       진행값은 스크롤되는 스테이지의 위쪽 좌표로 계산합니다. */
+    var p = -stage.getBoundingClientRect().top / (heroPin > 0 ? heroPin : Math.max(1, window.innerHeight * 0.85));
+    p = Math.max(0, Math.min(1, p));
+    if (Math.abs(p - hp) < 0.002) return;
+    hp = p;
+    stage.style.setProperty("--hp", p.toFixed(3));
+  }
+  function heroQueue() {
+    if (!heroRaf) heroRaf = window.requestAnimationFrame(heroPaint);
+  }
+  if (stage && heroEl2) {
+    heroLayout();
+    heroPaint();
+    window.addEventListener("scroll", heroQueue, { passive: true });
+    window.addEventListener("resize", function () { heroLayout(); heroQueue(); }, { passive: true });
+    window.addEventListener("load", function () { heroLayout(); heroQueue(); });
+    if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) {
+      doc.fonts.ready.then(function () { heroLayout(); heroQueue(); });
+    }
+  }
+
+  /* ---------- ② 미디어 클립 리빌 ----------
+     포트폴리오 대표 이미지·브랜드 필름 스틸·아카이브 카드가 아래에서 위로 열립니다.
+     JS가 클래스를 붙이므로 스크립트가 없으면 컨텐츠는 처음부터 그대로 보입니다. */
+  if ("IntersectionObserver" in window && !calmOn()) {
+    var ioClip = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            var media = en.target.querySelector(".rvclip") || (en.target.classList.contains("rvclip") ? en.target : null);
+            if (media) media.classList.add("in");
+            en.target.classList.add("in");
+            ioClip.unobserve(en.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
+    );
+    /* clip-path:inset(0 0 100%) 는 IntersectionObserver 의 교차 영역을 0으로 만들어
+       스스로를 영영 관찰하지 못합니다. 클립이 걸리지 않은 부모를 관찰하고,
+       화면에 들어올 때 대상에 .in 을 붙입니다. */
+    [].slice.call(doc.querySelectorAll(".pf-feat-media, .feature-media, .bcard-media")).forEach(function (el) {
+      el.classList.add("rvclip");
+      ioClip.observe(el.parentElement || el);
+    });
+  }
+
+  /* ---------- ③ 카드 틸트 (마우스 위치 → 최대 6도) ----------
+     내부 이미지는 반대 방향으로 조금 밀려 깊이를 만듭니다. 데스크톱 정밀 포인터만. */
+  if (fineOn() && !calmOn()) {
+    var tiltTargets = [
+      { sel: ".pf-feat", deg: 6, move: 14 },
+      { sel: ".feature", deg: 3.5, move: 0 },
+    ];
+    tiltTargets.forEach(function (t) {
+      [].slice.call(doc.querySelectorAll(t.sel)).forEach(function (el) {
+        el.addEventListener("pointermove", function (e) {
+          if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+          var r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var nx = (e.clientX - r.left) / r.width - 0.5;
+          var ny = (e.clientY - r.top) / r.height - 0.5;
+          el.classList.add("is-tilting");
+          el.style.setProperty("--ty", (nx * t.deg).toFixed(2) + "deg");
+          el.style.setProperty("--tx", (-ny * t.deg).toFixed(2) + "deg");
+          if (t.move) {
+            el.style.setProperty("--px", (-nx * t.move).toFixed(1) + "px");
+            el.style.setProperty("--py", (-ny * t.move).toFixed(1) + "px");
+          }
+        });
+        el.addEventListener("pointerleave", function () {
+          el.classList.remove("is-tilting");
+          el.style.setProperty("--ty", "0deg");
+          el.style.setProperty("--tx", "0deg");
+          if (t.move) {
+            el.style.setProperty("--px", "0px");
+            el.style.setProperty("--py", "0px");
+          }
+        });
+      });
+    });
+  }
+
+  /* ---------- ④ 라운드 커서 ----------
+     기본 커서는 그대로 두고, 그 위를 작은 링이 살짝 늦게 따라옵니다.
+     링크·버튼 위에서 링이 커집니다. 터치·동작 줄이기에서는 아예 만들지 않습니다. */
+  if (fineOn() && !calmOn() && doc.body) {
+    var cur = doc.createElement("div");
+    cur.className = "cur";
+    cur.setAttribute("aria-hidden", "true");
+    cur.innerHTML = '<span class="cur-ring"></span><span class="cur-dot"></span>';
+    doc.body.appendChild(cur);
+
+    var curX = -200, curY = -200, curTX = -200, curTY = -200, curOn = false, curRaf = 0;
+    function curLoop() {
+      curRaf = 0;
+      curX += (curTX - curX) * 0.16;
+      curY += (curTY - curY) * 0.16;
+      cur.style.transform = "translate3d(" + curX.toFixed(1) + "px," + curY.toFixed(1) + "px,0)";
+      if (Math.abs(curTX - curX) > 0.15 || Math.abs(curTY - curY) > 0.15) {
+        curRaf = window.requestAnimationFrame(curLoop);
+      }
+    }
+    doc.addEventListener(
+      "pointermove",
+      function (e) {
+        if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+        if (!curOn) {
+          curOn = true;
+          curX = e.clientX;
+          curY = e.clientY;
+          cur.classList.add("on");
+        }
+        curTX = e.clientX;
+        curTY = e.clientY;
+        if (!curRaf) curRaf = window.requestAnimationFrame(curLoop);
+      },
+      { passive: true }
+    );
+    doc.addEventListener(
+      "pointerover",
+      function (e) {
+        var t = e.target;
+        var hit = t && t.closest ? t.closest('a, button, [role="button"], .tile') : null;
+        cur.classList.toggle("is-link", !!hit);
+      },
+      { passive: true }
+    );
+    doc.addEventListener("mouseleave", function () {
+      cur.classList.remove("on");
+      curOn = false;
+    });
+  }
 })();

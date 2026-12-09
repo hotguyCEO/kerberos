@@ -2,7 +2,11 @@ import { asset } from "./data";
 
 export default function Hero() {
   return (
-    <section className="hero" id="top">
+    /* .hero-stage = 3D 무대. 데스크톱(v3.js)에서 스테이지 높이를
+       (히어로 높이 + 핀 거리)로 잡아 히어로가 잠시 고정되고,
+       다음 섹션(01 사업영역)이 그 앞을 덮으며 올라옵니다. */
+    <div className="hero-stage">
+      <section className="hero" id="top">
       <div className="hero-media" aria-hidden="true">
         <video
           src={asset("video/hero-macaron.mp4")}
@@ -58,6 +62,7 @@ export default function Hero() {
           </div>
         </dl>
       </div>
-    </section>
+      </section>
+    </div>
   );
 }

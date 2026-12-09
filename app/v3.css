@@ -1276,6 +1276,10 @@ body.modal-open{overflow:hidden;}
   font-size:12.5px;color:var(--t-dark-3);letter-spacing:-.004em;
 }
 
+/* 큰 모니터에서는 카드를 조금 키워 밴드 폭에 맞춥니다 */
+@media (min-width:1601px){
+  .cyl-stage{--cw:340px;--cgap:20px;}
+}
 @media (max-width:1180px){
   .cyl-stage{--cw:262px;--cgap:16px;}
   .cyl-head{gap:40px;}

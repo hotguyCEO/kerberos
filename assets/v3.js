@@ -414,6 +414,9 @@
   function wideOn() { return !!(mqWide && mqWide.matches); }
   function mobileOn() { return !!(mqMobile && mqMobile.matches); }
   function fineOn() { return !!(mqFine && mqFine.matches); }
+  /* sticky 를 못 쓰는 아주 오래된 브라우저에서는 핀을 걸지 않습니다 —
+     핀 거리(--pin)는 01 섹션을 당기는 값이라, 고정이 안 되는데 당기면 섹션이 겹칩니다. */
+  var stickyOK = !!(window.CSS && CSS.supports && CSS.supports("position", "sticky"));
 
   /* ---------- ① 히어로: 스크롤 진행값 ----------
      .hero-stage 높이를 (히어로 높이 + 핀 거리)로 잡아 sticky 로 고정하고, 그 사이
@@ -430,8 +433,7 @@
   /* 주소창이 접히기 전·후 어느 쪽이든 판단이 흔들리지 않도록, 핀을 걸 수 있는지는
      "주소창이 숨겨진 큰 화면 높이"(100lvh)로 봅니다 — 로드 시점과 스크롤 중 판단이 달라지지 않습니다. */
   var lvhEl = null;
-  function largeVh() {
-    if (!lvhEl && doc.body) {
+  function largeVh() {    if (!lvhEl && doc.body) {
       lvhEl = doc.createElement("div");
       lvhEl.setAttribute("aria-hidden", "true");
       lvhEl.style.cssText = "position:fixed;top:0;left:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none;z-index:-1";
@@ -449,7 +451,7 @@
     /* 히어로가 화면보다 크면(낮은 노트북 창 등) 고정하지 않습니다 —
        하단 정보가 가려지지 않도록, 이때는 스크롤에 따른 기울기만 남깁니다.
        모바일은 아래쪽 여백(48px)까지는 핀을 걸어도 정보가 가려지지 않습니다. */
-    if (!calmOn() && h <= fit) {
+    if (stickyOK && !calmOn() && h <= fit) {
       heroPin = wideOn() ? Math.round(Math.min(vh * 0.46, 460))
                          : Math.round(Math.min(vh * 0.30, 260));
       stage.style.height = h + heroPin + "px";

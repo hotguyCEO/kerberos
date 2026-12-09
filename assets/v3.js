@@ -663,4 +663,108 @@
     if (mq.addEventListener) mq.addEventListener("change", on);
     else if (mq.addListener) mq.addListener(on);
   });
+
+  /* ---------- ⑥ 제품 촬영 아카이브 실린더 캐러셀 ----------
+     카드 12장이 원기둥면에 서 있고, 섹션이 화면을 지나가는 동안의 진행값(0~1)을
+     360도 회전으로 옮깁니다(0.5 = 정면). 데스크톱 정밀 포인터에서는 마우스로 끌어
+     각도를 더할 수 있습니다(±160도). 터치에서는 세로 스크롤을 막지 않도록 드래그를
+     걸지 않고 스크롤 연동만 씁니다. 동작 줄이기에서는 정면에서 멈춥니다. */
+  var cylStage = doc.querySelector("[data-cyl-stage]");
+  var cylRing = cylStage ? cylStage.querySelector("[data-cyl]") : null;
+  if (cylStage && cylRing) {
+    var cylAngle = 0, cylDrag = 0, cylRaf = 0, cylIn = false, cylLast = -999;
+    function cylPaint() {
+      cylRaf = 0;
+      var a = cylAngle + cylDrag;
+      if (Math.abs(a - cylLast) < 0.05) return;
+      cylLast = a;
+      cylRing.style.setProperty("--ca", a.toFixed(2) + "deg");
+    }
+    function cylQueue() {
+      if (!cylRaf) cylRaf = window.requestAnimationFrame(cylPaint);
+    }
+    function cylMeasure() {
+      var r = cylStage.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      /* 0 = 스테이지 상단이 화면 하단에 닿는 순간, 1 = 스테이지가 화면 위로 다 빠진 순간 */
+      var p = (vh - r.top) / (vh + r.height);
+      p = p < 0 ? 0 : p > 1 ? 1 : p;
+      cylAngle = (0.5 - p) * 360;
+      cylQueue();
+    }
+    var cylBand = cylStage.closest ? cylStage.closest(".cyl-band") : null;
+    function cylInit() {
+      cylLast = -999;
+      if (cylBand) cylBand.classList.toggle("is-calm", calmOn());
+      if (calmOn()) {
+        cylAngle = 0;
+        cylDrag = 0;
+        cylRing.style.setProperty("--ca", "0deg");
+        cylStage.classList.remove("is-spin");
+        return;
+      }
+      cylIn = cylStage.getBoundingClientRect().top < (window.innerHeight || 800) + 120;
+      cylMeasure();
+    }
+    cylInit();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        function (entries) {
+          cylIn = entries[0].isIntersecting;
+          cylStage.classList.toggle("is-spin", cylIn && !calmOn());
+          if (cylIn && !calmOn()) cylMeasure();
+        },
+        { rootMargin: "160px 0px" }
+      ).observe(cylStage);
+    } else {
+      cylIn = true;
+    }
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!calmOn() && cylIn) cylMeasure();
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      "resize",
+      function () {
+        if (!calmOn()) cylMeasure();
+      },
+      { passive: true }
+    );
+    if (mqCalm2) {
+      var cylCalmOn = function () { cylInit(); };
+      if (mqCalm2.addEventListener) mqCalm2.addEventListener("change", cylCalmOn);
+      else if (mqCalm2.addListener) mqCalm2.addListener(cylCalmOn);
+    }
+
+    /* 마우스 드래그 — 포인터가 정밀한 데스크톱에서만 */
+    var cylDown = null;
+    cylStage.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    cylStage.addEventListener("pointerdown", function (e) {
+      if (calmOn() || !fineOn()) return;
+      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      cylDown = { x: e.clientX, id: e.pointerId, base: cylDrag };
+      cylStage.classList.add("is-drag");
+      try { cylStage.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+    cylStage.addEventListener("pointermove", function (e) {
+      if (!cylDown || e.pointerId !== cylDown.id) return;
+      var d = cylDown.base + (e.clientX - cylDown.x) * 0.22;
+      cylDrag = d < -160 ? -160 : d > 160 ? 160 : d;
+      cylQueue();
+    });
+    function cylRelease(e) {
+      if (!cylDown) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== cylDown.id) return;
+      cylDown = null;
+      cylStage.classList.remove("is-drag");
+    }
+    cylStage.addEventListener("pointerup", cylRelease);
+    cylStage.addEventListener("pointercancel", cylRelease);
+    cylStage.addEventListener("lostpointercapture", cylRelease);
+  }
+
 })();

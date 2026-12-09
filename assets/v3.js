@@ -407,24 +407,30 @@
      ① 히어로 3D 전환 ② 섹션 진입 클립 리빌 ③ 카드 틸트 ④ 라운드 커서
      ============================================================ */
   var mqWide = window.matchMedia ? window.matchMedia("(min-width: 901px)") : null;
+  var mqMobile = window.matchMedia ? window.matchMedia("(max-width: 900px)") : null;
   var mqFine = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
   var mqCalm2 = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   function calmOn() { return !!(mqCalm2 && mqCalm2.matches); }
   function wideOn() { return !!(mqWide && mqWide.matches); }
+  function mobileOn() { return !!(mqMobile && mqMobile.matches); }
   function fineOn() { return !!(mqFine && mqFine.matches); }
 
-  /* ---------- ① 히어로: 핀 거리 계산 + 스크롤 진행값 ----------
-     데스크톱에서만 .hero-stage 높이를 (히어로 높이 + 핀 거리)로 잡습니다.
-     그 사이 sticky 히어로가 고정되고, 다음 섹션(01 사업영역)이 앞을 덮죠 올라옵니다.
-     진행값 --hp(0~1)가 기울기·축소·명암을 같이 움직입니다. */
+  /* ---------- ① 히어로: 스크롤 진행값 ----------
+     데스크톱은 .hero-stage 높이를 (히어로 높이 + 핀 거리)로 잡아 sticky 로 고정하고,
+     모바일(≤900px)은 핀 없이 스크롤한 거리만으로 진행값을 냅니다 — 레이아웃을 건드리지 않습니다.
+     두 경우 모두 `--hp`(0~1) 하나가 기울기·축소·명암을 함께 움직입니다. */
   var stage = doc.querySelector(".hero-stage");
   var heroEl2 = stage ? stage.querySelector(".hero") : null;
+  var heroTopEl = stage ? stage.querySelector(".hero-top") : null;
   var heroPin = 0;
+  var heroSpan = 1; /* 모바일: --hp 가 1이 되는 스크롤 거리 */
+  var hp = -1;
   function heroLayout() {
     if (!stage || !heroEl2) return;
     stage.style.height = "auto";
     var h = heroEl2.offsetHeight;
     var vh = window.innerHeight;
+    heroSpan = Math.max(160, Math.round(Math.min(h, vh) * 0.7));
     /* 히어로가 화면보다 크면(낮은 노트북 창 등) 고정하지 않습니다 —
        하단 정보가 가려지지 않도록, 이때는 스크롤에 따른 기울기만 남깁니다. */
     if (wideOn() && !calmOn() && h <= vh + 2) {
@@ -437,21 +443,28 @@
       stage.style.removeProperty("--hp");
       doc.documentElement.style.setProperty("--pin", "0px");
     }
+    hp = -1; /* 높이·모드가 바뀌면 진행값을 다시 계산 */
   }
-  var hp = -1;
   var heroRaf = 0;
   function heroPaint() {
     heroRaf = 0;
     if (!stage || !heroEl2) return;
-    /* 모바일·동작 줄이기에서는 이 값이 쓰이지 않으므로 계산도 하지 않습니다. */
-    if (!wideOn() || calmOn()) return;
-    /* sticky 히어로는 화면에 고정되어 rect.top 이 0에 머물기 때문에,
-       진행값은 스크롤되는 스테이지의 위쪽 좌표로 계산합니다. */
-    var p = -stage.getBoundingClientRect().top / (heroPin > 0 ? heroPin : Math.max(1, window.innerHeight * 0.85));
+    if (calmOn()) { if (heroTopEl) heroTopEl.classList.remove("is-hp"); return; }
+    var p;
+    if (wideOn()) {
+      /* sticky 히어로는 화면에 고정되어 rect.top 이 0에 머물기 때문에,
+         진행값은 스크롤되는 스테이지의 위쪽 좌표로 계산합니다. */
+      p = -stage.getBoundingClientRect().top / (heroPin > 0 ? heroPin : Math.max(1, window.innerHeight * 0.85));
+    } else {
+      /* 모바일: 핀 없이 — 히어로 높이의 70%를 스크롤하면 1 */
+      p = (window.scrollY || window.pageYOffset || 0) / heroSpan;
+    }
     p = Math.max(0, Math.min(1, p));
     if (Math.abs(p - hp) < 0.002) return;
     hp = p;
     stage.style.setProperty("--hp", p.toFixed(3));
+    /* 합성 힌트는 스크롤 중(0<p<1)에만 잡고 끝나면 놓습니다 */
+    if (heroTopEl) heroTopEl.classList.toggle("is-hp", p > 0.001 && p < 0.999);
   }
   function heroQueue() {
     if (!heroRaf) heroRaf = window.requestAnimationFrame(heroPaint);
@@ -580,4 +593,55 @@
       curOn = false;
     });
   }
+
+  /* ---------- ⑤ 모바일: 01 사업영역 1회 라이즈 ----------
+     좁은 화면에서는 요소별 .rv 스태거를 끄고(위 CSS), 섹션이 화면에 들어올 때
+     내용 전체가 16px 떠오르며 한 번만 나타납니다. 한 번 보인 뒤에는 관찰을 끊습니다. */
+  var pillarsWrap = doc.querySelector(".pillars .wrap");
+  var pillarsRiseOn = false;
+  var pillarsIo = null;
+  function pillarsRise() {
+    if (!pillarsWrap) return;
+    var want = mobileOn() && !calmOn();
+    if (want === pillarsRiseOn) return;
+    pillarsRiseOn = want;
+    if (pillarsIo) { pillarsIo.disconnect(); pillarsIo = null; }
+    if (!want) {
+      pillarsWrap.classList.remove("pillars-rise");
+      pillarsWrap.classList.remove("in");
+      return;
+    }
+    pillarsWrap.classList.add("pillars-rise");
+    /* 앵커로 건너뛰었거나 이미 지나온 위치라면 기다리지 않고 바로 보여 줍니다 */
+    var anchor = pillarsWrap.querySelector(".label") || pillarsWrap;
+    if (anchor.getBoundingClientRect().top < window.innerHeight * 0.92) {
+      pillarsWrap.classList.add("in");
+      return;
+    }
+    if (!("IntersectionObserver" in window)) {
+      pillarsWrap.classList.add("in");
+      return;
+    }
+    pillarsIo = new IntersectionObserver(
+      function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            pillarsWrap.classList.add("in");
+            pillarsIo.disconnect();
+            pillarsIo = null;
+            return;
+          }
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0 }
+    );
+    pillarsIo.observe(anchor);
+  }
+  pillarsRise();
+  [mqMobile, mqCalm2].forEach(function (mq) {
+    if (!mq) return;
+    var on = function () { pillarsRise(); heroQueue(); };
+    if (mq.addEventListener) mq.addEventListener("change", on);
+    else if (mq.addListener) mq.addListener(on);
+  });
 })();

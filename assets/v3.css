@@ -1135,9 +1135,42 @@ body.modal-open{overflow:hidden;}
 .cur.is-link .cur-ring{transform:scale(1.45);}
 .cur.is-link .cur-dot{transform:scale(.5);}
 
+/* ---------- ⑤ 모바일·터치 보강 (≤900px) ----------
+   데스크톱은 히어로를 sticky 로 핀하지만, 모바일에서는 핀 없이 스크롤 위치만으로
+   히어로 콘텐츠가 살짝 눕고(rotateX 0→4도) 줄어들며(1→0.98) 하단이 어두워집니다.
+   배경 영상(.hero-media)은 변형 밖에 두어 풀배경 그대로 재생됩니다.
+   변형은 `--hp`(0~1) 하나로만 움직이고, v3.js 가 rAF 로 1회 스로틀해 갱신합니다. */
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  .hero{perspective:1200px;perspective-origin:50% 100%;}
+  .hero-top{
+    transform-origin:50% 100%;
+    transform:rotateX(calc(var(--hp,0) * 4deg)) scale(calc(1 - var(--hp,0) * .02));
+    backface-visibility:hidden;
+  }
+  /* 스크롤 중에만 합성 레이어를 유지——멈추면 곧바로 해제 */
+  .hero-top.is-hp{will-change:transform;}
+  /* 뒤로 물러나는 느낌 — 히어로 하단에만 얇게 깔리는 명암 (텍스트는 위쪽에 있어 가리지 않음) */
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+    background:linear-gradient(180deg,rgba(8,8,10,0) 62%,rgba(8,8,10,.55) 100%);
+    opacity:calc(var(--hp,0) * .9);
+  }
+
+  /* 01 사업영역 — 섹션 진입 시 내용 전체가 한 번만 위로(16px) 떠오릅니다.
+     좁은 화면에서는 요소별 .rv 스태거 대신 이 한 번의 전환이 더 또렷하고 가볍습니다. */
+  .js .pillars .rv{opacity:1;transform:none;transition:none;}
+  .js .pillars-rise{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .9s var(--ease),transform .9s var(--ease);
+  }
+  .js .pillars-rise.in{opacity:1;transform:none;}
+}
+
 @media (prefers-reduced-motion:reduce){
   .js .rvclip{clip-path:none;transition:none;}
   .hero{transform:none !important;}
+  .hero-top{transform:none !important;}
   .hero::after{display:none;}
   .cur{display:none;}
+  .js .pillars-rise{opacity:1;transform:none;transition:none;}
 }

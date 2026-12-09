@@ -1066,6 +1066,15 @@ body.modal-open{overflow:hidden;}
   /* 다음 섹션이 히어로 앞을 덮으며 올라오도록, 핀 거리만큼 당겨 놓습니다.
      (--pin 은 v3.js 가 데스크톱에서만 설정, 모바일·동작 줄이기에서는 0px) */
   .pillars{margin-top:calc(var(--pin,0px) * -1);}
+  /* 덮이는 높이만큼 히어로 아래쪽을 어둡게 — 섹션 경계가 잘린 선으로 보이지 않고
+     공간으로 녹아들게 합니다. */
+  .hero::before{
+    content:"";position:absolute;left:0;right:0;z-index:4;pointer-events:none;
+    /* 01 섹션이 덮는 경계(bottom = hp × 핀 거리)가 검정이 되도록 그 위로 페이드를 얹습니다 */
+    bottom:calc(var(--hp,0) * var(--pin,0px));
+    height:calc(var(--hp,0) * var(--pin,0px) * .75);
+    background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,.96) 100%);
+  }
 }
 
 /* ---------- ② 섹션 진입 클립 리빌 ----------

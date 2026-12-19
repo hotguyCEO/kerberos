@@ -29,6 +29,10 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <a className="floating-cta" id="floating-cta" href="#contact" aria-label="프로젝트 문의로 이동">
+        <span>프로젝트 문의</span>
+        <span aria-hidden="true">→</span>
+      </a>
       <Modal />
       <iframe name="kerberos_hidden_frame" id="kerberos_hidden_frame" title="문의 전송" style={{ display: "none" }} />
       <script src="/v3.js" defer />

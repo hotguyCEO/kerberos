@@ -7,6 +7,16 @@
   /* ---------- header: transparent over the hero film, white after it ---------- */
   var hd = doc.getElementById("site-header");
   var heroEl = doc.getElementById("top");
+  var floatingCta = doc.getElementById("floating-cta");
+  var contactEl = doc.getElementById("contact");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion && heroEl) {
+    var heroVideo = heroEl.querySelector("video");
+    if (heroVideo) {
+      heroVideo.removeAttribute("autoplay");
+      try { heroVideo.pause(); } catch (e) {}
+    }
+  }
   function onScroll() {
     if (!hd) return;
     var y = window.scrollY;
@@ -16,6 +26,11 @@
       over = heroEl.getBoundingClientRect().bottom > hd.offsetHeight + 1;
     }
     hd.classList.toggle("over-hero", over);
+    if (floatingCta) {
+      var pastHero = heroEl ? heroEl.getBoundingClientRect().bottom < window.innerHeight * 0.72 : y > 600;
+      var nearContact = contactEl ? contactEl.getBoundingClientRect().top < window.innerHeight * 0.82 : false;
+      floatingCta.classList.toggle("is-visible", pastHero && !nearContact);
+    }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
@@ -41,9 +56,29 @@
     });
   }
 
-  /* ---------- reveal on scroll ---------- */
+  /* ---------- reveal on scroll (fade-up, staggered, once) ----------
+     Elements without .rv in markup are tagged here so section titles,
+     cards, images and list rows share one motion language. Without JS
+     (or with reduced motion) everything stays visible: the hidden
+     state only exists under the .js class added above. */
+  var revealGroups = [
+    ".pf-hist-list li",
+    ".pgrid2 .tile",
+    ".pf-hist-head",
+    ".partners-head",
+    ".spec",
+    ".c-info > div",
+    ".ft .wrap > *"
+  ];
+  revealGroups.forEach(function (sel) {
+    [].slice.call(doc.querySelectorAll(sel)).forEach(function (el, i) {
+      if (el.classList.contains("rv")) return;
+      el.classList.add("rv");
+      el.style.setProperty("--rv-delay", Math.min(i, 7) * 0.07 + "s");
+    });
+  });
   var items = [].slice.call(doc.querySelectorAll(".rv"));
-  if ("IntersectionObserver" in window && items.length) {
+  if (!reduceMotion && "IntersectionObserver" in window && items.length) {
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (en) {
@@ -53,15 +88,48 @@
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
     );
     items.forEach(function (el) {
       io.observe(el);
     });
+    /* Safety net: never leave content hidden if observation stalls. */
+    window.setTimeout(function () {
+      items.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("in");
+      });
+    }, 2600);
   } else {
     items.forEach(function (el) {
       el.classList.add("in");
     });
+  }
+
+  /* ---------- hero parallax (desktop only, very subtle) ---------- */
+  if (!reduceMotion && heroEl && window.matchMedia) {
+    var mqDesktop = window.matchMedia("(min-width: 1025px)");
+    var ticking = false;
+    var applyParallax = function () {
+      ticking = false;
+      if (!mqDesktop.matches) {
+        heroEl.style.removeProperty("--hero-shift");
+        return;
+      }
+      var y = Math.min(window.scrollY, heroEl.offsetHeight);
+      heroEl.style.setProperty("--hero-shift", (y * 0.055).toFixed(1) + "px");
+    };
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(applyParallax);
+        }
+      },
+      { passive: true }
+    );
+    applyParallax();
   }
 
   /* ---------- modal helpers ---------- */
@@ -397,7 +465,7 @@
     if (!target) return;
     e.preventDefault();
     var top = target.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 66) - 2;
-    window.scrollTo({ top: top, behavior: "smooth" });
+    window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
     if (history.replaceState) history.replaceState(null, "", href);
     setNav(false);
   });
